@@ -1,0 +1,157 @@
+{% extends 'base/print.html' %}
+
+{% load static %}
+{% block konteudu %}
+  <div class="container" style="background-color: white">
+    <h5><center><b>REKERIMENTU LISENSA</b></center></h5><br>
+    <table class="table table-sm table-hover w-100">
+      <tr>
+        <th style="background-color: rgba(0,0,0,.05)" colspan="2">1. Informasaun Pessoal</th>
+      </tr>
+      <tr>
+        <th width="30%">Numeru ID Card {{dt.id}}</th>
+        <td width="50%">: {{data.nu_funsionariu}}</td>
+      </tr>
+      <tr>
+        <th width="30%">Naran</th>
+        <td width="50%">: {{data.naran}} {{data.apelidu}}</td>
+      </tr>
+      <tr>
+        <th width="30%">Pozisaun</th>
+        <td width="50%">: {{data1.pozisaun}} 
+          {{data1.funsaun}}
+        </td>
+      </tr>
+      <tr>
+        <th width="30%">Diresaun</th>
+        <td width="50%">: {{data1.divizaun}}</td>
+      </tr>
+      <tr>
+        <th width="30%">Departamentu</th>
+        <td width="50%">: 
+          {% if data1.departamentu.departamentu == "Laiha" %}
+            -
+          {% else %}
+            {{data1.departamentu}}
+          {% endif %}
+        </td>
+      </tr>
+      <tr>
+        <td colspan="3"></td>
+      </tr>
+      <tr>
+    </table>
+    <table class="table table-sm table-hover w-100">
+      <tr>
+        <th colspan="4">2. Detallu Lisensa</th>
+      </tr>
+    </table>
+    <table class="table table-sm table-hover w-100">
+      <tr>
+        <th colspan="4">2A. Lisensa mak Foti</th>
+      </tr>
+      <tr>
+        <th>Tipu</th>
+        <th>Hahu</th>
+        <th>Hakotu</th>
+        <th>durasaun</th>
+      </tr>
+      <tr>
+        <td>{{data3.tipu}}</td>
+        <td>{{data3.loron_hahu}}</td>
+        <td>{{data3.loron_hakotu}}</td>
+        <td>Loron {{cuti}}</td>
+      </tr>
+    </table>
+    <table class="table table-sm table-hover w-100">
+      <tr>
+        <th colspan="4">2B. Balansu Lisensa</th>
+      </tr>
+      <tr>
+        <th width=20%>Annual</th>
+        <th width=20%>Moras</th>
+        <th width=20%>Paternidade</th>
+        <th width=20%>Maternidade</th>
+      </tr>
+      <tr>
+        <td>{{annual1}}</td>
+        <td>{{moras1}}</td>
+        <td>{{paternidade1}}</td>
+        <td>{{maternidade1}}</td>
+      </tr>
+      <tr>
+        <th>Medika</th>
+        <th>Adat</th>
+        <th>Kazamentu</th>
+        <th>Lutu</th>
+      </tr>
+      <tr>
+        <td>{{mediku1}}</td>
+        <td>{{adat1}}</td>
+        <td>{{kazamentu1}}</td>
+        <td>{{lutu1}}</td>
+      </tr>
+    </table>
+    <table class="table table-sm table-bordered table-hover w-100">
+      <tr>
+        <th colspan="4">2C. Diresaun Durante Lisensa</th>
+      </tr>
+      <tr>
+        <th>Hela Fatin</th>
+        <td colspan="2">: {{data.hela_fatin}}</td>
+        <td>{{data3.diresaun}}</td>
+      </tr>
+      <tr>
+        <th>Kontaktu</th>
+        <td colspan="2">: 
+          {% if data.kontaktu %}
+            {{data.kontaktu}}
+          {% else %}
+            -
+          {% endif %}
+        </td>
+        <td align="right"><b>Email</b> : {{data.email_ofisial}}/ {{data.email_pessoal}}</td>
+      </tr>
+    </table>
+    <div class="d-flex justify-content-between">
+      <div>
+        {% if data.sexu == "Mane" %}
+          Funsionariu,
+        {% else %}
+          Funsionaria,
+        {% endif %}
+        <br><br><br>
+        <u>({{data.naran}} {{data.apelidu}})</u><br>
+        Data, .........../.........../ {{year}}
+      </div>
+      <div align="right">
+        Sertifika hosi ordinariu,
+        <br><br><br>
+        ...................................................<br>
+        Data, .........../.........../ {{year}}
+      </div>
+    </div><br>
+    <div class="d-flex justify-content-between">
+      <div>
+        Konesimentu hosi Rekursu Umanu:
+        <br><br><br>
+        ...................................................<br>
+        Data, .........../.........../ {{year}}
+      </div>
+      <div align="right">
+        Aprova hosi Prezidente Autoridade:
+        <br><br><br>
+        ...................................................<br>
+        Data, .........../.........../ {{year}}
+      </div>
+    </div><br>
+    <table class="table table-sm table-bordered table-hover w-100">
+      <tr>
+        <td colspan="4">
+          <b>NB:</b><br>
+          {{data3.obs}}
+        </td>
+      </tr>
+    </table>
+  </div>
+{% endblock %}

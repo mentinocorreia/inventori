@@ -1,0 +1,111 @@
+{% extends 'base/home.html' %}
+
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block menuativuus %}active{% endblock menuativuus %}
+
+{% block konteudu %}
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1>{{title}}</h1>
+          </div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="/">Home</a></li>
+              <li class="breadcrumb-item active">{{title}}</li>
+            </ol>
+          </div>
+        </div>
+      </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        {% if page == "form" %}
+          <div class="row">
+            <!-- left column -->
+            <div class="col-md-12">
+              <!-- general form elements -->
+              <div class="card card-primary">
+                <div class="card-header">
+                  <h3 class="card-title">Formulariu</h3>
+                </div>
+                <!-- /.card-header -->
+                <!-- form start -->
+                <!-- <form method="POST" enctype="multipart/form-data"> -->
+                  <div class="card-body">
+                  <!-- <div class="form-group"> -->
+                    {% csrf_token %}
+  
+                    <!-- Using the formset -->
+                    {% crispy form %}
+                <!-- </form> -->
+              </div>
+              <!-- /.card -->
+          </div>
+          <!-- /.row -->
+        {% endif %}
+        {% if page == "form-default" %}
+          <div class="row">
+            <!-- left column -->
+            <div class="col-md-12">
+              <!-- general form elements -->
+              <div class="card card-primary">
+                <div class="card-header">
+                  <h3 class="card-title">Formulariu</h3>
+                </div>
+                <!-- /.card-header -->
+                <!-- form start -->
+                <!-- <form method="POST" enctype="multipart/form-data"> -->
+                  <div class="card-body">
+                    <!-- <div class="form-group"> -->
+                        <form method="post" action="">
+                          {% csrf_token %}
+                          <div class="form-group">
+                            <label for="firstname">Naran Propriu:</label>
+                            <input type="text" class="form-control" required placeholder="Naran Primeiru" name="firstname" id="firstname">
+                          </div>
+                          <div class="form-group">
+                            <label for="lastname">Apelidu:</label>
+                            <input type="text" class="form-control" required placeholder="Naran Apelidu" name="lastname" id="lastname">
+                          </div>
+                          <div  id='sex' class="form-group">
+                            <label>Seksu:</label>
+                            <select name="sex" class="form-control" required>
+                              <option selected value="">------Hili Seksu------</option>
+                              <option value="Mane">Mane</option>
+                              <option value="Feto">Feto</option>
+                            </select>
+                          </div>
+                          <div class="form-group">
+                            <label for="email">Email:</label>
+                            <input type="email" class="form-control" required placeholder="Input Email neebe Ativu hela" name="email" id="email">
+                          </div>
+                          <div class="form-group text-right">
+                            <button class="btn btn-sm btn-info" type="submit"> <i class="fa fa-save"></i> Save</button>
+                            <span class="btn btn-sm btn-secondary"  onclick=self.history.back()><i class="fa close"></i> Kansela</span>
+                          </div>
+              
+                        </form>
+                    <!-- </div> -->
+                  <!-- /.card-body -->
+                <!-- </form> -->
+              </div>
+              <!-- /.card -->
+          </div>
+          <!-- /.row -->
+        {% endif %}
+
+        <!-- /.row -->
+      </div>
+      <!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+  </div>
+  {% endblock konteudu %}

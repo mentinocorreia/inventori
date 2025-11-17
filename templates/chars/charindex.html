@@ -1,0 +1,204 @@
+<script>
+  /* global Chart:false */
+  $(function () {
+    'use strict'
+  
+    var ticksStyle = {
+      fontColor: '#495057',
+      fontStyle: 'bold'
+    }
+    
+    var mode = 'index'
+    var intersect = true
+
+    var divizaun = [{% for div in data_divizaun %}'{{ div.naran_divizaun }}',{% endfor %}];
+    var determinadu = [{% for div in data_divizaun %}{{ div.total_det }},{% endfor %}];
+    var indeterminadu = [{% for div in data_divizaun %}{{ div.total_indet }},{% endfor %}];
+    var total = [{% for div in data_divizaun %}{{ div.total }},{% endfor %}];
+
+    var munisipiu = [{% for mun in data_munisipiu %}'{{ mun.naran_munisipiu }}',{% endfor %}];
+    var kontratadu = [{% for mun in data_munisipiu %}{{ mun.total_kont }},{% endfor %}];
+    var permanente = [{% for mun in data_munisipiu %}{{ mun.total_per }},{% endfor %}];
+    var total_muns = [{% for mun in data_munisipiu %}{{ mun.total_muns }},{% endfor %}];
+    
+
+    /* Grafiku Funsionariu Tuir Munisipiu */
+    var $salesChart = $('#munisipiu-chart')
+    // eslint-disable-next-line no-unused-vars
+    var salesChart = new Chart($salesChart, {
+      type: 'bar',
+      data: {
+        labels: munisipiu,
+        datasets: [
+          {
+            backgroundColor: 'green',
+            borderColor: 'black',
+            data: determinadu,
+          },
+          {
+            backgroundColor: 'gray',
+            borderColor: 'black',
+            data: indeterminadu,
+          },
+          {
+            backgroundColor: 'blue',
+            borderColor: 'black',
+            data: total,
+          }
+        ]
+      },
+      options: {
+        maintainAspectRatio: false,
+        tooltips: {
+          mode: mode,
+          intersect: intersect
+        },
+        hover: {
+          mode: mode,
+          intersect: intersect
+        },
+        legend: {
+          display: false
+        },
+        scales: {
+          yAxes: [{
+            // display: false,
+            gridLines: {
+              display: true,
+              lineWidth: '4px',
+              color: 'rgba(0, 0, 0, .2)',
+              zeroLineColor: 'transparent'
+            },
+          }],
+          xAxes: [{
+            display: true,
+            gridLines: {
+              display: false
+            },
+            ticks: ticksStyle
+          }]
+        }
+      }
+    })
+
+    
+    /* Grafiku Funsionariu Tuir Divizaun */
+    var $salesChart = $('#divizaun-chart')
+    // eslint-disable-next-line no-unused-vars
+    var salesChart = new Chart($salesChart, {
+      type: 'bar',
+      data: {
+        labels: divizaun,
+        datasets: [
+          {
+            backgroundColor: 'green',
+            borderColor: 'black',
+            data: determinadu,
+          },
+          {
+            backgroundColor: 'gray',
+            borderColor: 'black',
+            data: indeterminadu,
+          },
+          {
+            backgroundColor: 'blue',
+            borderColor: 'black',
+            data: total,
+          }
+        ]
+      },
+      options: {
+        maintainAspectRatio: false,
+        tooltips: {
+          mode: mode,
+          intersect: intersect
+        },
+        hover: {
+          mode: mode,
+          intersect: intersect
+        },
+        legend: {
+          display: false
+        },
+        scales: {
+          yAxes: [{
+            // display: false,
+            gridLines: {
+              display: true,
+              lineWidth: '4px',
+              color: 'rgba(0, 0, 0, .2)',
+              zeroLineColor: 'transparent'
+            },
+          }],
+          xAxes: [{
+            display: true,
+            gridLines: {
+              display: false
+            },
+            ticks: ticksStyle
+          }]
+        }
+      }
+    })
+    
+    /* Grafiku Funsionariu Tuir Tinan Rekrutamentu */
+    var $visitorsChart = $('#tinan_rekrutamentu-chart')
+    // eslint-disable-next-line no-unused-vars
+    var visitorsChart = new Chart($visitorsChart, {
+      data: {
+        labels: ['2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024'],
+        datasets: [{
+          type: 'line',
+          data: [{{tinanFuns17}}, {{tinanFuns18}}, {{tinanFuns19}}, {{tinanFuns20}}, {{tinanFuns21}}, {{tinanFuns22}}, {{tinanFuns23}}, {{tinanFuns24}}],
+          backgroundColor: 'transparent',
+          borderColor: '#007bff',
+          pointBorderColor: '#007bff',
+          pointBackgroundColor: '#007bff',
+          fill: false
+          // pointHoverBackgroundColor: '#007bff',
+          // pointHoverBorderColor    : '#007bff'
+        }]
+      },
+      options: {
+        maintainAspectRatio: false,
+        tooltips: {
+          mode: mode,
+          intersect: intersect
+        },
+        hover: {
+          mode: mode,
+          intersect: intersect
+        },
+        legend: {
+          display: false
+        },
+        scales: {
+          yAxes: [{
+            // display: false,
+            gridLines: {
+              display: true,
+              lineWidth: '4px',
+              color: 'rgba(0, 0, 0, .2)',
+              zeroLineColor: 'transparent'
+            },
+            ticks: $.extend({
+              beginAtZero: true,
+              suggestedMax: 10
+            }, ticksStyle)
+          }],
+          xAxes: [{
+            display: true,
+            gridLines: {
+              display: false
+            },
+            ticks: ticksStyle
+          }]
+        }
+      }
+    })
+    
+  })
+  // lgtm [js/unused-local-variable]
+</script>
+
+  

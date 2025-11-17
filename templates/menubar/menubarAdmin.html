@@ -1,0 +1,120 @@
+
+      <nav class="mt-2">
+        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+          <!-- Add icons to the links using the .nav-icon class
+               with font-awesome or any other icon font library -->
+          <li class="nav-item">
+            <a href="/" class="nav-link {% block menuativudb %}{% endblock menuativudb %}">
+              <i class="nav-icon fas fa-tachometer-alt"></i>
+              <p>
+                Dashboard
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{% url 'viewFunsionariu' %}" class="nav-link {% block menuativufn %}{% endblock menuativufn %}">
+              <i class="nav-icon fas fa-users"></i>
+              <p>
+                Dadus Funsionariu
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{% url 'viewLisensaFunsionariu' %}" class="nav-link {% block menuativulf %}{% endblock menuativulf %}">
+              <i class="nav-icon fas fa-file"></i>
+              <p>
+                Dadus Lisensa
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{% url 'viewViajem' %}" class="nav-link {% block menuativuvj %}{% endblock menuativuvj %}">
+              <i class="nav-icon fas fa-car"></i>
+              <p>
+                Dadus Viajem Lokal
+              </p>
+            </a>
+          </li>
+          <li class="nav-item {% block menuopenmd %}{% endblock menuopenmd %}">
+            <a href="#" class="nav-link {% block menuativumd %}{% endblock menuativumd %}">
+              <i class="nav-icon fas fa-table"></i>
+              <p>
+                Master Data
+                <i class="right fas fa-angle-left"></i>
+              </p>
+            </a>
+            <ul class="nav nav-treeview">
+              <li class="nav-item">
+                <a href="{% url 'viewDivizaun' %}" class="nav-link {% block menuativudv %}{% endblock menuativudv %}">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Divizaun</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="{% url 'viewDepartamentu' %}" class="nav-link {% block menuativudp %}{% endblock menuativudp %}">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Departamentu</p>
+                </a>
+              </li>
+              {% if user.groups.all.0.name == 'chega_admin_irms' or user.groups.all.0.name == 'chega_admin_hrmis' %}
+                <li class="nav-item">
+                  <a href="{% url 'viewPozisaun' %}" class="nav-link {% block menuativukg %}{% endblock menuativukg %}">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Pozisaun</p>
+                  </a>
+                </li>
+              {% endif %}
+                <li class="nav-item">
+                  <a href="{% url 'viewFunsaun' %}" class="nav-link {% block menuativupz %}{% endblock menuativupz %}">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Funsaun</p>
+                  </a>
+                </li>
+              <li class="nav-item">
+                  <a href="{% url 'viewFeriadu' %}" class="nav-link {% block menuativufr %}{% endblock menuativufr %}">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Feriadu</p>
+                  </a>
+                </li>
+              <li class="nav-item">
+                <a href="{% url 'viewMunisipiu' %}" class="nav-link {% block menuativump %}{% endblock menuativump %}">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Munisipiu</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="{% url 'viewPostu' %}" class="nav-link {% block menuativupt %}{% endblock menuativupt %}">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Postu</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="{% url 'viewSuku' %}" class="nav-link {% block menuativusk %}{% endblock menuativusk %}">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Suku</p>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <!--
+          <li class="nav-item">
+            <a href="{% url 'FunsionariuListCreateView' %}" class="nav-link {% block menuativuap %}{% endblock menuativuap %}">
+              <i class="nav-icon fas fa-tachometer-alt"></i>
+              <p>
+                API
+              </p>
+            </a>
+          </li>
+          -->
+          {% if user.groups.all.0.name == 'admin' %}
+            <li class="nav-item">
+              <a href="{% url 'userlist' %}" class="nav-link {% block menuativuus %}{% endblock menuativuus %}">
+                <i class="nav-icon fas fa-user"></i>
+                <p>
+                  Users Management
+                </p>
+              </a>
+            </li>
+          {% endif %}
+        </ul>
+      </nav>

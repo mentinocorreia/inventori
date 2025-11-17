@@ -1,0 +1,40 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+	<title>IMPRIMI - {{title}}</title>
+
+	<meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="{% static 'main/images/logo.png' %}">
+	<link rel="stylesheet" href="{% static 'main/bootstrap/css/bootstrap.min.css' %}">
+	<link rel="stylesheet" href="{% static 'main/font-awesome/css/font-awesome.min.css' %}">
+	<link rel="stylesheet" href="{% static 'main/css/table-responsive.css' %}" media="screen">
+	<link href="{% static 'main/css/main.css' %}" rel="stylesheet">
+	{% block headStyle %}{% endblock %}
+  <style type="text/css">
+
+footer {
+  font-size: 6px;
+  color: #000;
+  text-align: center;
+}
+
+@media print {
+  footer {
+    position: fixed;
+    bottom: 0;
+    left: 0%;
+    right: 0%;
+  }
+}
+</style>
+</head> 
+<body onload="javascript:window.print()" class="" style="background-color: white">
+{% block konteudu %}
+{% endblock %}
+</body> 
+</html> 

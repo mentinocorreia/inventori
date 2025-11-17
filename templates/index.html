@@ -1,0 +1,296 @@
+{% extends 'base/home.html' %}
+
+{% load static %}
+
+{% block menuativudb %}active{% endblock menuativudb %}
+
+{% block konteudu %}
+
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1 class="m-0">Dashboard</h1>
+          </div><!-- /.col -->
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="#">Home</a></li>
+              <li class="breadcrumb-item active">Dashboard v1</li>
+            </ol>
+          </div><!-- /.col -->
+        </div><!-- /.row -->
+      </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
+
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        <!-- Small boxes (Stat box) -->
+        <div class="row">
+          <div class="col-lg-3 col-6">
+            <!-- small box -->
+            <div class="small-box bg-info">
+              <div class="inner">
+                <h3>{{totFuns}}</h3>
+                <p>Total Funsionariu</p>
+              </div>
+              <div class="icon">
+                <i class="ion ion-person"></i>
+              </div>
+              {% if user.groups.all.0.name == 'admin' %}
+                <a href="{% url 'viewFunsionariu' %}" class="small-box-footer">Detallu <i class="fas fa-arrow-circle-right"></i></a>
+              {% else %}
+                <a href="{% url 'viewFunsionariuIda' %}" class="small-box-footer">Hau nia dadus <i class="fas fa-arrow-circle-right"></i></a>
+              {% endif %}
+              </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <!-- small box -->
+            <div class="small-box bg-info">
+              <div class="inner">
+                <h3>{{funsionariu}} | {{persenfuns|floatformat:2}}%</h3>
+                <p>Kontratu</p>
+              </div>
+              <div class="icon">
+                <i class="ion ion-stats-bars"></i>
+              </div>
+              <a href="{% url 'viewFunsionariuKontratu' %}" class="small-box-footer">Detallu <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="small-box bg-info">
+              <div class="inner">
+                <h3>{{totLisensaAtivu}} | {{persenLisensaAtivu}}%</h3>
+                <p>Lisensa</p>
+              </div>
+              <div class="icon">
+                <i class="ion ion-pie-graph"></i>
+              </div>
+              <a href="{% url 'viewLisensaFunsionariu' %}" class="small-box-footer">Detallu <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="small-box bg-info">
+              <div class="inner">
+                <h3>{{totPesoalViajemAtivu}} | {{persenPessoaViajemAtivu}}%</h3>
+                <p>Viajem Lokal</p>
+              </div>
+              <div class="icon">
+                <i class="ion ion-bag"></i>
+              </div>
+              {% if user.groups.all.0.name == 'admin' %}
+                <a href="{% url 'viewViajem' %}" class="small-box-footer">Detallu <i class="fas fa-arrow-circle-right"></i></a>
+              {% else %}
+                <a href="{% url 'viewPViajem' %}" class="small-box-footer">Detallu <i class="fas fa-arrow-circle-right"></i></a>
+              {% endif %}
+              </div>
+          </div>
+          <!-- ./col -->
+        </div>
+        <div class="row">
+          <div class="col-lg-6">
+            <div class="card">
+              <div class="card-header border-0">
+                <div class="d-flex justify-content-between">
+                  <span class="text-bold text-lg">Grafiku Funsionariu tuir Diresaun</span>
+                  <!-- <a href="javascript:void(0);">View Report</a> -->
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="d-flex">
+                  <p class="ml-auto d-flex flex-column text-right">
+                    <span class="text-success">
+                      <i class="fas fa-arrow-up"></i> Diresaun
+                    </span>
+                    <span class="text-muted">Funsionariu Ativu</span>
+                  </p>
+                </div>
+                <!-- /.d-flex -->
+
+                <div class="position-relative mb-4">
+                  <canvas id="divizaun-chart" height="200"></canvas>
+                </div>
+                <div class="d-flex flex-row justify-content-end">
+                  <span>
+                    <i class="fas fa-square text-green"></i> Kontratadu 
+                  </span>
+
+                  <span>
+                    <i class="fas fa-square text-gray"></i> Permanente 
+                  </span>
+
+                  <span>
+                    <i class="fas fa-square text-blue"></i> Total 
+                  </span>
+                </div>
+              </div>
+            </div>
+            <!-- /.card -->
+          </div>
+          <!-- /.col-md-6 -->
+          <div class="col-lg-6">
+            <div class="card">
+              <div class="card-header border-0">
+                <div class="d-flex justify-content-between">
+                  <span class="text-bold text-lg">Grafiku Funsionariu tuir Munisipiu</span>
+                  <!-- <a href="javascript:void(0);">View Report</a> -->
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="d-flex">
+                  <p class="ml-auto d-flex flex-column text-right">
+                    <span class="text-success">
+                      <i class="fas fa-arrow-up"></i> Munisipiu
+                    </span>
+                    <span class="text-muted">Funsionariu Ativu</span>
+                  </p>
+                </div>
+                <!-- /.d-flex -->
+
+                <div class="position-relative mb-4">
+                  <canvas id="munisipiu-chart" height="200"></canvas>
+                </div>
+                <div class="d-flex flex-row justify-content-end">
+                  <span>
+                    <i class="fas fa-square text-green"></i> Kontratadu 
+                  </span>
+
+                  <span>
+                    <i class="fas fa-square text-gray"></i> Permanente 
+                  </span>
+
+                  <span>
+                    <i class="fas fa-square text-blue"></i> Total 
+                  </span>
+                </div>
+              </div>
+            </div>
+            <!-- /.card -->
+          </div>
+          <!-- /.col-md-6 -->
+          <div class="col-lg-6">
+            <div class="card">
+              <div class="card-header border-0">
+                <div class="d-flex justify-content-between">
+                  <span class="text-bold text-lg">Grafiku Funsionariu tuir Tinan Rekrutamentu</span>
+                  <!-- <a href="javascript:void(0);">View Report</a> -->
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="d-flex">
+                  <p class="ml-auto d-flex flex-column text-right">
+                    <span class="text-success">
+                      <i class="fas fa-arrow-up"></i> Funsionariu foun
+                    </span>
+                    <span class="text-muted">Hahu husi tinan 2017</span>
+                  </p>
+                </div>
+                <!-- /.d-flex -->
+
+                <div class="position-relative mb-4">
+                  <canvas id="tinan_rekrutamentu-chart" height="200"></canvas>
+                </div>
+
+                <div class="d-flex flex-row justify-content-end">
+                  <span class="mr-2">
+                    <i class="fas fa-square text-primary"></i> Rekrutamentu 
+                  </span>
+                </div>
+              </div>
+            </div>
+            <!-- /.card -->
+          </div>
+          <!-- /.col-md-6 -->
+          <div class="col-lg-6">
+            <div class="card">
+              <div class="card-header border-0">
+                <h3 class="card-title">
+                  Feriadu iha fulan 
+                  {% if today|date:"M" == "Jan" %}
+                    Janeiru
+                  {% elif today|date:"M" == "Feb" %}
+                    Fevereiru
+                  {% elif today|date:"M" == "Mar" %}
+                    Marsu
+                  {% elif today|date:"M" == "Apr" %}
+                    Abril
+                  {% elif today|date:"M" == "May" %}
+                      Maiu
+                  {% elif today|date:"M" == "Jun" %}
+                    Juniu
+                  {% elif today|date:"M" == "Jul" %}
+                    Juliu
+                  {% elif today|date:"M" == "Aug" %}
+                    Augustu
+                  {% elif today|date:"M" == "Sep" %}
+                    Setembru
+                  {% elif today|date:"M" == "Oct" %}
+                    Outubru
+                  {% elif today|date:"M" == "Nov" %}
+                    Novembru
+                  {% elif today|date:"M" == "Dec" %}
+                    Dezembru
+                  {% endif %}
+                </h3>
+              </div>
+              <div class="card-body table-responsive p-0">
+                <table class="table table-striped table-valign-middle">
+                  <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Loron</th>
+                    <th>Feriadu</th>
+                    <th>Tipu</th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                    {% if page_objFeriadu %}
+                      {% for dataset in page_objFeriadu %}
+                        <tr>
+                          <td>{{forloop.counter}}</td>
+                          <td>{{dataset.loron}}</td>
+                          <td>{{dataset.feriadu}}</td>
+                          <td>{{dataset.tipu}}</td>
+                        </tr>
+                      {% endfor %}
+                    {% else %}
+                        <tr>
+                          <td colspan="6" align="center">Laiha Feriadu</td>
+                        </tr>
+                    {% endif %}
+                  </tbody>
+                </table>
+              </div>
+              <div class="d-flex flex-row justify-content-end">
+                <span class="mr-2">
+                  {% if page_objFeriadu.has_previous %}
+                    <a href="?pageFeriadu=1">&laquo; first</a>
+                    <a href="?pageFeriadu={{ page_objFeriadu.previous_page_number }}">&lsaquo; previous</a>
+                  {% endif %}
+                
+                <span class="current-page">
+                  Page {{ page_objFeriadu.number }} of {{ page_objFeriadu.paginator.num_pages }}.
+                </span>
+                
+                 {% if page_objFeriadu.has_next %}
+                    <a href="?pageFeriadu={{ page_objFeriadu.next_page_number }}">next &rsaquo;</a>
+                    <a href="?pageFeriadu={{ page_objFeriadu.paginator.num_pages }}">last &raquo;</a>
+                  {% endif %}
+                </span>
+              </div>
+            </div>
+            <!-- /.card -->
+          </div>
+          <!-- /.col-md-6 -->
+        </div>
+      </div><!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+  </div>
+  {% endblock konteudu %}
+  {% block skrip %}
+    {% include 'chars/charindex.html' %}
+  {% endblock skrip %}

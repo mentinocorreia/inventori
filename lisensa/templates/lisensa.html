@@ -1,0 +1,103 @@
+{% extends 'base/home.html' %}
+
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block menuativufn %}active{% endblock menuativufn %}
+
+{% block konteudu %}
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1>{{title}}</h1>
+          </div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="/">Home</a></li>
+              <li class="breadcrumb-item active">{{title}}</li>
+            </ol>
+          </div>
+        </div>
+      </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        {% if messages %}
+          {% for message in messages %}
+            <div class="callout callout-info">
+              <h5><i class="fas fa-info"></i> Informasaun</h5>
+              {{message}}
+            </div>
+          {% endfor %}
+        {% endif %}
+        <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Dadus</h3>
+              </div>
+              <div class="card-body">
+                <table id="example1" class="table table-bordered table-striped">
+                  <thead>
+                  <tr>
+                    <th>Nu</th>
+                    <th>Funsionariu</th>
+                    <th>Tipu Lisensa</th>
+                    <th>Durasaun Lisensa</th>
+                    <th>Loron</th>
+                    <th>Status</th>
+                    <th>Asaun</th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                    {% if data %}
+                      {% for dataset in data %}
+                        <tr>
+                          <td>{{forloop.counter}}</td> 
+                          <td>{{dataset.funsionariu}}</td>
+                          <td>{{dataset.tipu}}</td>
+                          <td>{{dataset.loron_hahu}} - {{dataset.loron_hakotu}}</td>
+                          <td>{{dataset.total}}</td>
+                          <td>
+                            {% if today|date:"Y-m-d" <= dataset.loron_hakotu|date:"Y-m-d" and today|date:"Y-m-d" >= dataset.loron_hahu|date:"Y-m-d" %}
+                              On Going
+                            {% elif today|date:"Y-m-d" < dataset.loron_hahu|date:"Y-m-d" %}
+                              Coming
+                            {% endif %}
+                          </td>
+                          <td>
+                            {% if request.user.username == dataset.funsionariu.nu_funsionariu or user.groups.all.0.name == 'chega_admin_irms' or user.groups.all.0.name == 'chega_admin_hrmis' or user.groups.all.0.name == 'chega_admin_pmis' %}
+                              <a href="{% url 'detailFunsionariu' dataset.funsionariu.hashed %}"><i class="fa fa-eye"></i> </a>
+                            {% else %}
+                              -
+                            {% endif %}
+                            </td>
+                        </tr>
+                      {% endfor %}
+                    {% else %}
+                      <tr>
+                        <td colspan="7" align="center">Dadus laiha</td>
+                      </tr>
+                    {% endif %}
+                  </tbody>
+                </table>
+              </div>
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+          </div>
+          <!-- /.col -->
+        </div>
+        <!-- /.row -->
+      </div>
+      <!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+  </div>
+  <script src="{% static 'jquery.min.js' %}"></script>  
+  {% endblock konteudu %}

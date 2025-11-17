@@ -1,0 +1,290 @@
+{% extends 'base/print.html' %}
+
+{% load static %}
+{% block konteudu %}
+  <div class="container" style="background-color: white">
+    <h5><center><b>DETALLU MAPAMENTU PESOAL </b></center></h5><br>
+    <table class="table table-sm table-hover w-100">
+      <tr>
+        <th style="background-color: rgba(0,0,0,.05)" colspan="2">A. Informasaun Pessoal</th>
+        <th rowspan="4" class="text-center">
+          {% if data.imajen %}
+            <img src="{{data.imajen.url}}" width="113.39px" height="151.18px">
+          {%else%}
+            {% if data.sexu == "Mane" %}
+              <img src="{% static 'main/images/p_mane.jpeg' %}" width="250px" height="250px">
+            {% elif data.sexu == "Feto" %}
+              <img src="{% static 'main/images/p_feto.jpg' %}" width="250px" height="250px">
+            {%endif%}
+          {%endif%}
+        </th>
+      </tr>
+        <th width="30%">Numeru BI/Eleitoral/Pasaporte</th>
+        <td width="50%">: {{data.nu_identifikasaun}}</td>
+      </tr>
+      <tr>
+        <th width="30%">Numeru ID Card</th>
+        <td width="50%">: {{data.nu_funsionariu}}</td>
+      </tr>
+      <tr>
+        <th width="30%">Naran Kompletu</th>
+        <td width="50%">: {{data.naran}} {{data.apelidu}}</td>
+      </tr>
+      <tr>
+        <td colspan="3"></td>
+      </tr>
+    </table>
+    <table class="table table-sm table-hover w-100">
+      <tr>
+        <th>Sexu</th>
+        <th>Estadu Sivil</th>
+        <th>Altura</th>
+        <th>Tipu Ran</th>
+      </tr>
+      <tr>
+        <td>{{data.sexu}}</td>
+        <td>{{data.estadu_sivil}}</td>
+        {% if data.altura %}
+          <td>{{data.altura}} cm</td>
+        {% else %}
+          <td> - </td>
+        {% endif %}
+        {% if data.tipu_ran %}
+          <td>{{data.tipu_ran}}</td>
+        {% else %}
+          <td> - </td>
+        {% endif %}
+      </tr>
+    </table>
+    <table class="table table-sm table-hover w-100">
+      <tr>
+        <th>Fatin Moris</th>
+        <th>Data Moris</th>
+      </tr>
+      <tr>
+        {% if data.fatin_moris %}
+          <td>{{data.fatin_moris}}</td>
+        {% else %}
+          <td> - </td>
+        {% endif %}
+        {% if data.data_moris %}
+          <td>{{data.data_moris}}</td>
+        {% else %}
+          <td> - </td>
+        {% endif %}
+      </tr>
+    </table>
+    <table class="table table-sm table-hover w-100">
+      <tr>
+        <th>Hela Fatin</th>
+        <th>Munisipiu</th>
+        <th>Postu</th>
+        <th>Suku</th>
+        <th>Aldeia</th>
+      </tr>
+      <tr>
+        {% if data.hela_fatin %}
+          <td>{{data.hela_fatin}}</td>
+        {% else %}
+          <td> - </td>
+        {% endif %}
+        {% if data.munisipiu %}
+          <td>{{data.munisipiu}}</td>
+        {% else %}
+          <td> - </td>
+        {% endif %}
+        {% if data.postu %}
+          <td>{{data.postu}}</td>
+        {% else %}
+          <td> - </td>
+        {% endif %}
+        {% if data.suku %}
+          <td>{{data.suku}}</td>
+        {% else %}
+          <td> - </td>
+        {% endif %}
+        {% if data.aldeia %}
+          <td>{{data.aldeia}}</td>
+        {% else %}
+          <td> - </td>
+        {% endif %}
+      </tr>
+    </table>
+    <table class="table table-sm table-hover w-100">
+      <tr>
+        <th>Kontaktu</th>
+        <th>Email Pessoal</th>
+        <th>Email Ofisial</th>
+      </tr>
+      <tr>
+        {% if data.kontaktu %}
+          <td>{{data.kontaktu}}</td>
+        {% else %}
+          <td> - </td>
+        {% endif %}
+        {% if data.email_pessoal %}
+          <td>{{data.email_pessoal}}</td>
+        {% else %}
+          <td> - </td>
+        {% endif %}
+        {% if data.email_ofisial %}
+          <td>{{data.email_ofisial}}</td>
+        {% else %}
+          <td> - </td>
+        {% endif %}
+      </tr>
+    </table>
+    <table class="table table-sm table-hover w-100">
+      <tr>
+        <th>Nivel Edukasaun</th>
+        <th>Area Espesialidade</th>
+        <th>Instituisaun</th>
+        <th>Finalidade</th>
+        <th>Tinan Gradua</th>
+      </tr>
+      <tr>
+        {% if data.nivel_estudu %}
+          <td>{{data.nivel_estudu}}</td>
+        {% else %}
+          <td> - </td>
+        {% endif %}
+        {% if data.area_estudu %}
+          <td>{{data.area_estudu}}</td>
+        {% else %}
+          <td> - </td>
+        {% endif %}
+        {% if data.instituisaun %}
+          <td>{{data.instituisaun}}</td>
+        {% else %}
+          <td> - </td>
+        {% endif %}
+        {% if data.status_estudu %}
+          <td>{{data.status_estudu}}</td>
+        {% else %}
+          <td> - </td>
+        {% endif %}
+        {% if data.tinan_estudu %}
+          <td>{{data.tinan_estudu}}</td>
+        {% else %}
+          <td> - </td>
+        {% endif %}
+      </tr>
+    </table>
+    <table class="table table-sm table-hover w-100">
+      <tr>
+        <th colspan="4">B. Entidade Serbisu</th>
+      </tr>
+    </table>
+    <table class="table table-sm table-hover w-100">
+      <tr>
+        <th>Pozisaun</th>
+        <th>Funsaun</th>
+        <th>Divizaun</th>
+        <th>Departamentu/ Projetu</th>
+      </tr>
+      <tr>
+        {% if data1.pozisaun %}
+          <td>{{data1.pozisaun}}</td>
+        {% else %}
+          <td> - </td>
+        {% endif %}
+        {% if data1.funsaun %}
+          <td>{{data1.funsaun}}</td>
+        {% else %}
+          <td> - </td>
+        {% endif %}
+        {% if data1.divizaun %}
+          <td>{{data1.divizaun}}</td>
+        {% else %}
+          <td> - </td>
+        {% endif %}
+        {% if data1.departamentu.departamentu == "Laiha" %}
+          <td> - </td>
+        {% else %}
+          <td>{{data1.departamentu}}</td>
+        {% endif %}
+      </tr>
+    </table>
+    <table class="table table-sm table-hover w-100">
+      <tr>
+        <th>Kategoria</th>
+        <th>Grau</th>
+        <th>Nivel</th>
+        <th>Eskalaun</th>
+        <th>Salariu</th>
+      </tr>
+      <tr>
+        {% if data1.hierarkia %}
+          <td>{{data1.hierarkia.sigla}}</td>
+        {% else %}
+          <td> - </td>
+        {% endif %}
+        {% if data1.grau %}
+          <td>{{data1.grau}}</td>
+        {% else %}
+          <td> - </td>
+        {% endif %}
+        {% if data1.nivel %}
+          <td>{{data1.nivel}}</td>
+        {% else %}
+          <td> - </td>
+        {% endif %}
+        {% if data1.salariu.salariu == 0 %}
+          <td>-</td>
+          <td>${{data1.salariu1}}/ fulan</td>
+        {% else %}
+          <td>{{data1.salariu.eskalaun}}</td>
+          <td>${{data1.salariu.salariu}}/ fulan</td>
+        {% endif %}
+      </tr>
+    </table>
+    <table class="table table-sm table-hover w-100">
+      <tr>
+        <th>Fundus Orsamentu</th>
+        <th>Kontratu Inisiu</th>
+        <th>Kontratu Remata</th>
+        <th>Tipu Kontratu</th>
+      </tr>
+      <tr>
+        <td>{{data1.fundus}}</td>
+        <td>{{data1.kontratu_inisiu}}</td>
+        <td>{{data1.kontratu_remata}}</td>
+        <td>{{data1.tipu_kontratu}}</td>
+      </tr>
+    </table>
+    <table class="table table-sm table-hover table-bordered w-100">
+      <tr>
+        <th colspan="6">C. Dezempenu Serbisu</th>
+      </tr>
+      <tr>
+        <th>Nu</th>
+        <th>Diresaun/Departamentu</th>
+        <th>Pozisaun</th>
+        <th>Kategoria + Grau</th>
+        <th>Durasaun</th>
+        <th>Tipu</th>
+      </tr>
+      {% if data2 %}
+      {% for dataset in data2 %}
+          <tr>
+            <td>{{forloop.counter}}</td>
+            <td>
+              {{dataset.divizaun}}
+              {% if dataset.departamentu.departamentu != "Laiha" %}
+                /{{dataset.departamentu}}
+              {% endif %}
+            </td>
+            <td>{{dataset.pozisaun}}</td>
+            <td>{{dataset.hierarkia}} ({{dataset.nivel}}{% if dataset.grau.grau != "Laiha" %}{{dataset.grau}}{% endif %})</td>
+            <td>{{dataset.kontratu_inisiu}}-{{dataset.kontratu_remata}}</td>
+            <td>{{dataset.tipu_kontratu}}</td>
+          </tr>
+        {% endfor %}
+      {% else %}
+        <tr>
+          <td colspan="6" align="center">Data laiha</td>
+        </tr>
+      {% endif %}
+    </table>
+  </div>
+{% endblock %}

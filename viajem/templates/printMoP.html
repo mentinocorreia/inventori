@@ -1,0 +1,128 @@
+{% extends 'base/print.html' %}
+
+{% load static %}
+{% block konteudu %}
+  <div class="container" style="background-color: white">
+    <h5><center><b>FORMULARIO GUIA DA MARCA (MOP)</b></center></h5><br>
+    <table class="table table-sm table-hover w-100">
+      <tr>
+        <th width="5%">Naran</th>
+        <td>: {{fSerbisu.funsionariu}}</td>
+        <th width="11%" rowspan="2">Data Viajem</th>
+        <td rowspan="2">: {{viajemData.loron_hahu}}</td>
+      </tr>
+      <tr>
+        <th>Nu. ID</th>
+        <td>: {{fSerbisu.funsionariu.nu_funsionariu}}</td>
+      </tr>
+      <tr>
+        <th>Diresaun</th>
+        <td>: {{fSerbisu.divizaun}}</td>
+      </tr>
+      <tr>
+        <th>Pozisaun</th>
+        <td>: 
+          {% if fSerbisu.pozisaun.pozisaun != fSerbisu.funsaun.funsaun %}
+            {{fSerbisu.pozisaun}}
+          {% endif %}
+          {{fSerbisu.funsaun}}
+        </td>
+      </tr>
+      <tr>
+        <th colspan="4"></th>
+      </tr>
+    </table>
+    <table class="table table-sm table-hover table-bordered w-100">
+      <tr>
+        <th>Nu</th>
+        <th>Destinasaun</th>
+        <th>Loron Viajem</th>
+        <th>Objetivu</th>
+      </tr>
+      {% if ruteData %}
+        {% for dataviajem in ruteData %}
+          <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{dataviajem.fatin_orijem}} - {{dataviajem.fatin_destinasaun}}</td>
+            <td>{{dataviajem.loron_viajem}}</td>
+            <td>{{dataviajem.objetivu}}</td>
+          </tr>
+        {% endfor %}
+      {% endif %}
+    </table>
+    <table class="table table-sm table-hover table-bordered w-100">
+      <tr>
+        <th>Nu</th>
+        <th>Transporte Viajem</th>
+        <th>Kustu Kombustivel</th>
+        <th></th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>{{viajemData.marka}}, {{viajemData.xapa}}</td>
+        <td>USD {{viajemData.kombustivel}}</td>
+        <td></td>
+      </tr>
+      <tr>
+        <th>Nu</th>
+        <th>Kustu Viajem</th>
+        <th>Total Loron Viajem</th>
+        <th>Total</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>Perdiem</td>
+        <td>Loron {{total_loron}}</td>
+        <td>USD {{total}}</td>
+      </tr>
+    </table>
+    <div class="center">
+      <div>
+        <center><b>Autoridade Munisipal Baukau</b><br>
+        {% now "d/m/Y" %}</center><br><br>
+      </div>
+    </div>
+    <div class="d-flex justify-content-between">
+      <div>
+        <center>Pesoal Viajem,</center><br>
+        <center><u>{{fSerbisu.funsionariu}}</u><br>
+            {{fSerbisu.pozisaun}} {{fSerbisu.funsaun}}
+          </center>
+      </div>
+      <div>
+        <center>Sertifika hosi,</center>
+        <br>
+        <center>......................................................<br></center>
+      </div>
+    </div><br>
+    <div class="center">
+      <div>
+          <center>Aprova hosi,</center>
+          <br>
+          <p><center>....................................................<br>
+          Prezidente Autoridade</center></p>
+    </div>
+  </div>
+    <h6><b>Vistu Autoridade Lokal</b></h6>
+    <table class="table table-sm table-hover w-100">
+      <tr>
+        <th width="20%">Naran</th>
+        <td>:</td>
+      </tr>
+      <tr>
+        <th>Pozisaun</th>
+        <td>:</td>
+      </tr>
+      <tr>
+        <th>Asinatura no Karimbu</th>
+        <td>:</td>
+      </tr>
+      <tr>
+        <th>Data Vistu</th>
+        <td>:</td>
+      </tr>
+      <tr>
+      </tr>
+    </table>
+  </div>
+{% endblock %}

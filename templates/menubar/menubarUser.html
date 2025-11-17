@@ -1,0 +1,55 @@
+
+      <nav class="mt-2">
+        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+          <!-- Add icons to the links using the .nav-icon class
+               with font-awesome or any other icon font library -->
+          <li class="nav-item">
+            <a href="/" class="nav-link {% block menuativudb %}{% endblock menuativudb %}">
+              <i class="nav-icon fas fa-tachometer-alt"></i>
+              <p>
+                Dashboard
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{% url 'viewDivizaun' %}" class="nav-link {% block menuativudv %}{% endblock menuativudv %}">
+              <i class="nav-icon fas fa-users"></i>
+              <p>
+                Divizaun
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{% url 'viewDepartamentu' %}" class="nav-link {% block menuativudt %}{% endblock menuativudt %}">
+              <i class="nav-icon fas fa-users"></i>
+              <p>
+                Departamentu
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{% url 'viewPozisaun' %}" class="nav-link {% block menuativupz %}{% endblock menuativupz %}">
+              <i class="nav-icon fas fa-users"></i>
+              <p>
+                Pozisaun
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{% url 'viewFunsaun' %}" class="nav-link {% block menuativufs %}{% endblock menuativufs %}">
+              <i class="nav-icon fas fa-users"></i>
+              <p>
+                Funsaun
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{% url 'viewFeriadu' %}" class="nav-link {% block menuativufd %}{% endblock menuativufd %}">
+              <i class="nav-icon fas fa-car"></i>
+              <p>
+                Feriadu
+              </p>
+            </a>
+          </li>
+        </ul>
+      </nav>

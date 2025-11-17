@@ -1,0 +1,1018 @@
+{% extends 'base/home.html' %}
+
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block menuativufn %}active{% endblock menuativufn %}
+
+{% block konteudu %}
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1>{{title}}</h1>
+          </div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="/">Home</a></li>
+              <li class="breadcrumb-item active">{{title}}</li>
+            </ol>
+          </div>
+        </div>
+      </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        {% if messages %}
+          {% for message in messages %}
+            <div class="callout callout-info">
+              <h5><i class="fas fa-info"></i> Informasaun</h5>
+              {{message}}
+            </div>
+          {% endfor %}
+        {% endif %}
+        
+        {% if page == "list" %}
+        <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <!--
+              <div class="card-header">
+                <h3 class="card-title">Dadus</h3>
+              </div>
+              -->
+              {% if user.groups.all.0.name == 'admin' %}
+              <div class="card-header">
+                <a href="{% url 'addFunsionariu' %}" class="btn btn-info">Aumenta</a>
+              </div>
+              {% endif %}
+              <!-- /.card-header -->
+              <div class="card-body">
+                <table id="example1" class="table table-bordered table-striped">
+                  <thead>
+                  <tr>
+                    <th>Nu</th>
+                    <th>Nu Identifikasaun</th>
+                    <th>Naran Kompletu</th>
+                    <th>Sexu</th>
+                    <th>Fatin no Data Moris</th>
+                    <th>Hela Fatin</th>
+                    <th>Kontaktu</th>
+                    <th>Asaun</th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                    {% if page_obj %}
+                      {% for dataset in page_obj %}
+                        <tr>
+                          <td>{{forloop.counter}}</td>
+                          <td>{{dataset.nu_identifikasaun}}/ {{dataset.nu_funsionariu}}</td>
+                          <td>{{dataset.naran}} {{dataset.apelidu}}</td>
+                          <td>{{dataset.sexu}}</td>
+                          <td>
+                            {% if dataset.fatin_moris %}
+                              {{dataset.fatin_moris}},
+                            {% endif %}
+                            {% if dataset.data_moris %}
+                              {{dataset.data_moris}}</td>
+                            {% else %}
+                              -
+                            {% endif %}
+                          {% if dataset.hela_fatin %}
+                            <td>{{dataset.hela_fatin}}</td>
+                          {% else %}
+                            <td> - </td>
+                          {% endif %}
+                          {% if dataset.kontaktu %}
+                            <td>{{dataset.kontaktu}}</td>
+                          {% else %}
+                            <td> - </td>
+                          {% endif %}
+                          <td>
+                            <a href="{% url 'detailFunsionariu' dataset.hashed %}"><i class="fa fa-eye"></i> </a>
+                            {% if user.groups.all.0.name == 'admin' %}
+                              <a href="{% url 'hadiaFunsionariuIdentidade' dataset.hashed %}"><i class="fa fa-edit"></i> </a>
+                            {% endif %}
+                            <!-- <a type="button" data-toggle="modal" data-target="#delete-{{dataset.hashed}}"><i class="fa fa-trash"></i> </a> -->
+                          </td>
+                          <!--
+                          <div class="modal fade" id="delete-{{dataset.hashed}}"><!.-- modal --.>
+                            <div class="modal-dialog">
+                              <div class="modal-content">
+                                <!.-- Modal Header --.>
+                                <div class="modal-header">
+                                  <h4 class="modal-title">Hamos Funsionariu</h4>
+                                  <button type="button" class="close" data-dismiss="modal">X</button>
+                                </div>
+                                <!.-- Modal body --.>
+                                <div class="modal-body">
+                                  Ita Boot hakarak hamoos Funsionariu {{dataset.naran}} {{dataset.apelidu}}?
+                                </div>
+                                <.!-- Modal footer --.>
+                                <div class="modal-footer">
+                                  <button type="button" class="btn btn-danger" data-dismiss="modal">No</button>
+                                  <a href="{% url 'deleteFunsionariu' dataset.hashed %}" class="btn btn-info">Yes</a>
+                                </div>
+                              </div>
+                            </div>
+                        </div><!.-- endmodal --.>
+                        -->
+                        </tr>
+                      {% endfor %}
+                    {% else %}
+                      <tr>
+                        <td colspan="8" align="center">Dadus laiha. {% if request.user.username == "Jm80ar3s" or request.user.username == "superadmin" %}<a href="{% url 'addFunsionariu' %}">Aumenta Dadus</a>{% endif %}</td>
+                      </tr>
+                    {% endif %}
+                  </tbody>
+                </table>
+              </div>
+              <!-- /.card-body -->
+              <div class="d-flex flex-row justify-content-end">
+                <span class="mr-2">
+                  {% if page_obj.has_previous %}
+                    <a href="?page=1">&laquo; first</a>
+                    <a href="?page={{ page_obj.previous_page_number }}">&lsaquo; previous</a>
+                  {% endif %}
+                
+                <span class="current-page">
+                  Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
+                </span>
+                
+                 {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}">next &rsaquo;</a>
+                    <a href="?page={{ page_obj.paginator.num_pages }}">last &raquo;</a>
+                  {% endif %}
+                </span>
+              </div>
+            </div>
+            <!-- /.card -->
+          </div>
+          <!-- /.col -->
+        </div>
+        
+        {% elif page == "list-kontratu" %}
+        <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header">
+                {% if user.groups.all.0.name == "chega_admin_irms" or user.groups.all.0.name == "chega_admin_hris" or user.groups.all.0.name == "chega_admin_pmis"%}
+                  <a href="{% url 'addFunsionariu' %}" class="btn btn-info">Aumenta</a>
+                {% endif %}
+              </div>
+              <!-- /.card-header -->
+              <div class="card-body">
+                <table id="example1" class="table table-bordered table-striped">
+                  <thead>
+                  <tr>
+                    <th>Nu</th>
+                    <th>Naran Kompletu</th>
+                    <th>Pozisaun no Funsaun</th>
+                    {% if user.groups.all.0.name == "chega_admin_irms" or user.groups.all.0.name == "chega_admin_hris" or user.groups.all.0.name == "chega_admin_pmis"%}
+                      <th>Nivel</th>
+                    {% else %}
+                      <th>Kontaku/ Email</th>
+                    {% endif %}
+                    <th>Kontratu</th>
+                    <th>Tipu Kontratu</th>
+                    <th>Divizaun/ Departamentu</th>
+                    <th>Fundus</th>
+                    <th>Asaun</th>
+                  </tr>
+                  </thead>
+                  <tfoot>
+                    <tr>
+                      <td>Nu</td>
+                      <th>Naran Kompletu</th>
+                      <th>Pozisaun no Funsaun</th>
+                      {% if user.groups.all.0.name == "admin"%}
+                        <th>Nivel</th>
+                      {% else %}
+                        <th>Kontaku/ Email</th>
+                      {% endif %}
+                      <th>Kontratu</th>
+                      <th>Tipu Kontratu</th>
+                      <th>Divizaun/ Departamentu</th>
+                      <th>Fundus</th>
+                      <th>Asaun</th>
+                    </tr>
+                  </tfoot>
+                  <tbody>
+                    {% if page_obj %}
+                      {% for dataset in page_obj %}
+                        <tr>
+                          <td>{{forloop.counter}}</td>
+                          <td>{{dataset.funsionariu}}</td>
+                          <td>
+                            {{dataset.pozisaun}}
+                            {% if dataset.pozisaun.pozisaun != dataset.funsaun.funsaun %}
+                              {{dataset.funsaun}}
+                            {% endif %}
+                          </td>
+                          {% if user.groups.all.0.name == "admin"%}
+                            <td>
+                              {{dataset.nivel}}{% if dataset.grau.grau != "Laiha" %}{{dataset.grau}}{% endif %}
+                            </td>
+                          {% else %}
+                            <td>
+                              {{dataset.funsionariu.kontaktu}}</br>
+                              {{dataset.funsionariu.email_ofisial}}
+                            </td>
+                          {% endif %}
+                          <td>{{dataset.kontratu_inisiu}} - 
+                            {% if dataset.kontratu_remata %}
+                              {{dataset.kontratu_remata}}
+                            {% else %}
+                              Indeterminadu
+                            {% endif %}
+                          </td>
+                          <td>{{dataset.tipu_kontratu}}</td>
+                          <td>
+                            <b>{{dataset.divizaun}}</b></br>
+                            {% if dataset.departamentu.departamentu != "Laiha" %}
+                              {{dataset.departamentu}}
+                            {% endif %}
+                          </td>
+                          <td>{{dataset.fundus}}</td>
+                          <td>
+                            {% if user.username == dataset.funsionariu.nu_funsionariu %}
+                              <a href="{% url 'detailFunsionariu' dataset.funsionariu.hashed %}"><i class="fa fa-eye"></i> </a>
+                            {% else %}
+                              -
+                            {% endif %}
+                              {% if user.groups.all.0.name == 'admin' %}
+                              <a href="{% url 'hadiaKontratuFunsionariu' dataset.hashed dataset.funsionariu.hashed %}"><i class="fa fa-edit"></i> </a>
+                            {% endif %}
+                              <!-- <a type="button" data-toggle="modal" data-target="#delete-{{dataset.funsionariu.hashed}}"><i class="fa fa-trash"></i> </a> -->
+                          </td>
+                          <!--
+                          <div class="modal fade" id="delete-{{dataset.hashed}}"><!.-- modal --.>
+                            <div class="modal-dialog">
+                              <div class="modal-content">
+                                <!.-- Modal Header --.>
+                                <div class="modal-header">
+                                  <h4 class="modal-title">Hamos Funsionariu</h4>
+                                  <button type="button" class="close" data-dismiss="modal">X</button>
+                                </div>
+                                <!.-- Modal body --.>
+                                <div class="modal-body">
+                                  Ita Boot hakarak hamoos Funsionaru {{dataset.naran}} {{dataset.apelidu}}?
+                                </div>
+                                <!.-- Modal footer --.>
+                                <div class="modal-footer">
+                                  <button type="button" class="btn btn-danger" data-dismiss="modal">No</button>
+                                  <a href="{% url 'deleteFunsionariu' dataset.funsionariu.hashed %}" class="btn btn-info">Yes</a>
+                                </div>
+                              </div>
+                            </div>
+                        </div><!.-- endmodal --.>
+                        -->
+                        </tr>
+                      {% endfor %}
+                    {% else %}
+                      <tr>
+                        <td colspan="8" align="center">Dadus laiha. {% if request.user.username == "Jm80ar3s" or request.user.username == "superadmin" %}<a href="{% url 'addFunsionariu' %}">Aumenta Dadus</a>{% endif %}</td>
+                      </tr>
+                    {% endif %}
+                  </tbody>
+                </table>
+              </div>
+              <!-- /.card-body -->
+              <div class="d-flex flex-row justify-content-end">
+                <span class="mr-2">
+                  {% if page_obj.has_previous %}
+                    <a href="?page=1">&laquo; first</a>
+                    <a href="?page={{ page_obj.previous_page_number }}">&lsaquo; previous</a>
+                  {% endif %}
+                
+                <span class="current-page">
+                  Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
+                </span>
+                
+                 {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}">next &rsaquo;</a>
+                    <a href="?page={{ page_obj.paginator.num_pages }}">last &raquo;</a>
+                  {% endif %}
+                </span>
+              </div>
+            </div>
+            <!-- /.card -->
+          </div>
+          <!-- /.col -->
+        </div>
+
+        {% elif page == "form" %}
+
+        <div class="row">
+          <!-- left column -->
+          <div class="col-md-12">
+            <!-- general form elements -->
+            <div class="card card-primary">
+              <div class="card-header">
+                {% if kon == "est" %}
+                  <h3 class="card-title">{{naran}} {{apelidu}} ({{nu_id}}/ {{nu_fun}})</h3>
+                {% else %}
+                  <h3 class="card-title">Formulariu</h3>
+                {% endif %}
+              </div>
+              <!-- /.card-header -->
+              <!-- form start -->
+              <!-- <form method="POST" enctype="multipart/form-data"> -->
+                <div class="card-body">
+                  {% csrf_token %}
+                    <form method="POST" id="locationForm" data-posts-url="{% url 'ajax_load_posts' %}" data-villages-url="{% url 'ajax_load_villages' %}" data-grau-url="{% url 'ajax_load_funsaun' %}" data-nivel-url="{% url 'ajax_load_nivel' %}" data-grau-url="{% url 'ajax_load_grau' %}" data-salariu-url="{% url 'ajax_load_salariu' %}" enctype="multipart/form-data">{% crispy form %}</form>
+                </div>
+            <!-- /.card -->
+        </div>
+        <!-- /.row -->
+
+        {% elif page == "detail" %}
+        
+        <div class="row">
+          <div class="col-md-3">
+
+            <!-- Profile Image -->
+            <div class="card card-primary card-outline">
+              <div class="card-body box-profile">
+                <div class="text-center">
+                  <img class="profile-user-img img-fluid img-circle"
+                       src="{{data.imajen.url}}"
+                       alt="User profile picture">
+                </div>
+
+                <h3 class="profile-username text-center">{{data.naran}} {{data.apelidu}}</h3>
+                <p class="text-muted text-center">
+                  {{data1.pozisaun}}<br>
+                  {{data.nu_funsionariu}}/ {{data.nu_identifikasaun}}
+                </p>
+
+                <ul class="list-group list-group-unbordered mb-3">
+                  <li class="list-group-item">
+                    <b>Sexu</b> <a class="text-muted float-right">{{data.sexu}}</a>
+                  </li>
+                  <li class="list-group-item">
+                    <b>Fatin Moris</b> <a class="text-muted float-right">{{data.fatin_moris}}</a><br>
+                    <a class="text-muted float-right">{{data.munisipiu}}, {{data.postu}}, {{data.suku}}, {{data.aldeia}}</a>
+                  </li>
+                  <li class="list-group-item">
+                    <b>Loron Moris</b> <a class="text-muted float-right">{{data.data_moris}}</a>
+                  </li>
+                  <li class="list-group-item">
+                    <b>Hela Fatin</b> <a class="text-muted float-right">{{data.hela_fatin}}</a>
+                  </li>
+                  <li class="list-group-item">
+                    <b>Kontaktu</b> <a class="text-muted float-right">{{data.kontaktu}}</a>
+                  </li>
+                  <li class="list-group-item">
+                    <b>Email</b> <a class="text-muted float-right">{{data.email_pessoal}}</a><br>
+                    <a class="text-muted float-right">{{data.email_ofisial}}</a>
+                  </li>
+                  {% if user.groups.all.0.name == 'admin' %}
+                    <li class="list-group-item">
+                      {% if data1.status_kontratu == "1" %}
+                          <a href="{% url 'hadiaFunsionariuIdentidade' data.hashed%}" class="btn btn-info"><b>Hadia</b></a>
+                      {% endif %}
+                      <button type="button" class="btn btn-default dropdown-toggle dropdown-icon" data-toggle="dropdown">
+                        Print
+                      </button>
+                      <div class="dropdown-menu">
+                        <a class="dropdown-item fa fa-file" href="{% url 'printDetalluFunsionariuIda' data.hashed %}" rel="noopener" target="_blank"> Dadus Pesoal</a>
+                        {% if es == "Planu Lisensa" or es == "Lisensa Ativu" %}
+                          <a class="dropdown-item fa fa-file" href="{% url 'printLisensaFunsionariuIda' data.hashed %}" rel="noopener" target="_blank"> Lisensa</a>
+                        {% endif %}
+                      </div>
+                    </li>
+                  {% endif %}
+                </ul>
+              </div>
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+
+            <!-- About Me Box -->
+            <div class="card card-info">
+              <div class="card-header">
+                <h3 class="card-title">Informasaun Seluk</h3>
+              </div>
+              <!-- /.card-header -->
+              <div class="card-body">
+                <strong><i class="fas fa-book mr-1"></i> Edukasaun</strong>
+
+                <p class="text-muted">
+                  {{data.nivel_estudu}} {{data.area_estudu}}<br>
+                  {{data.instituisaun}}<br>
+                  {{data.tinan_estudu}}
+                </p>
+
+                <hr>
+                
+                <strong><i class="fas fa-book mr-1"></i> Altura</strong>
+
+                <p class="text-muted">
+                  {{data.altura}} cm
+                </p>
+
+                <hr>
+
+                <strong><i class="fas fa-map-marker-alt mr-1"></i> Tipu Ran</strong>
+
+                <p class="text-muted">{{data.tipu_ran}}</p>
+
+              </div>
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+          </div>
+          <!-- /.col -->
+          <div class="col-md-9">
+            {% if infoViajem %}
+              <div class="callout callout-warning">
+                <h5><i class="fas fa-info"></i> Informasaun</h5>
+                {% if user.groups.all.0.name == 'admin' %}
+                  Funsionariu nee halo 
+                {% else %}
+                  Ita boot 
+                {% endif %}
+                ona viajem ho total loron {{infoViajem}} iha fulan
+                {% if month == 1 %}
+                  Janeiru
+                  {% elif month == 2 %}
+                    Fevereiru
+                    {% elif month == 3 %}
+                      Marsu
+                      {% elif month == 4 %}
+                        Abril
+                        {% elif month == 5 %}
+                          Maiu
+                          {% elif month == 6 %}
+                            Juniu
+                            {% elif month == 7 %}
+                              Juliu
+                              {% elif month == 8 %}
+                                Augustu
+                                {% elif month == 9 %}
+                                  Setembru
+                                  {% elif month == 10 %}
+                                    Outubru
+                                    {% elif month == 11 %}
+                                      Novembru
+                                      {% elif month == 12 %}
+                                        Dezembru
+                                        {% endif %}
+              </div>
+            {% endif %}
+            <div class="card">
+              <div class="card-header p-2">
+                <ul class="nav nav-pills">
+                  <li class="nav-item"><a class="nav-link active" href="#entidadeservisu" data-toggle="tab">Entidade Servisu</a></li>
+                  {% if data1.status_kontratu == "1" %}
+                    <li class="nav-item"><a class="nav-link" href="#lisensa" data-toggle="tab">Lisensa</a></li>
+                  {% endif %}
+                    <!-- <li class="nav-item"><a class="nav-link" href="#formasaun" data-toggle="tab">Formasaun</a></li> -->
+                </ul>
+              </div><!-- /.card-header -->
+              <div class="card-body">
+                <div class="tab-content">
+
+                  <!--Identidade Servisu-->
+                  <div class="active tab-pane" id="entidadeservisu">
+                    <!-- The timeline -->
+                    <div class="timeline timeline-inverse">
+                      <!-- Pozisaun -->
+                      <div>
+                        <i class="fas fa-book bg-info"></i>
+                        <div class="timeline-item">
+                          <h3 class="timeline-header">
+                            {{data1.pozisaun}}
+                            {% if data1.pozisaun.pozisaun != data1.funsaun.funsaun %}
+                              {{data1.funsaun}}
+                            {% endif %}
+                          </h3>
+                        </div>
+                      </div>
+                      <!-- /.Pozisaun -->
+                      <!-- Divizaun no Departamentu -->
+                      <div>
+                        <i class="fas fa-map-marker-alt bg-info"></i>
+                        <div class="timeline-item">
+                          <h3 class="timeline-header">{{data1.divizaun}}</h3>
+                          {% if data1.departamentu.departamentu != "Laiha" %}
+                            <div class="timeline-header">{{data1.departamentu}}</div>
+                          {% endif %}
+                        </div>
+                      </div>
+                      <!-- END Divizaun no Departamentu -->
+                      <!-- Nivel Grau no Salariu -->
+                      <div>
+                        <i class="fas fa-comments bg-info"></i>
+                        <div class="timeline-item">
+                          <div class="row">
+                            <div class="col-lg-3">
+                              <div class="timeline-header">
+                                Kategoria: {{ data1.hierarkia }}
+                              </div>
+                            </div>
+                            <div class="col-lg-3">
+                              <div class="timeline-header">
+                                Grau: {{ data1.grau }}
+                              </div>
+                            </div>
+                            <div class="col-lg-3">
+                              <div class="timeline-header">
+                                Nivel: {{ data1.nivel }}
+                              </div>
+                            </div>
+                            <div class="col-lg-3">
+                              <div class="timeline-header">
+                                Eskalaun: {{ data1.salariu.eskalaun }} (${{ data1.salariu}}/fulan)
+                              </div>
+                            </div>
+                            </div>
+                          </div>
+                        </div>
+                      <!-- END Nivel Grau no Salariu -->
+                      <!-- Durasaun Kontratu  -->
+                      <div>
+                        <i class="fas fa-calendar-alt bg-info"></i>
+                
+                        <div class="timeline-item">
+                          <span class="time"><i class="far fa-clock"></i> Falta Loron</span>
+                
+                          <h3 class="timeline-header">{{data1.kontratu_inisiu}} - {{data1.kontratu_remata}}</h3>
+                
+                          <div class="timeline-footer">
+                            {% if data1.status_kontratu == '1' %}
+                              {% if user.groups.all.0.name == 'admin' %}
+                                <a href="{% url 'estendeKontratuFunsionariu' data1.hashed data.hashed%}" class="btn btn-success btn-flat btn-sm">Estende Kontratu</a>
+                                <a href="{% url 'hadiaKontratuFunsionariu' data1.hashed data.hashed%}" class="btn btn-warning btn-flat btn-sm">Hadia Kontratu</a>
+                                <a href="{% url 'demiteKontratuFunsionariu' data1.hashed data.hashed%}" class="btn btn-danger btn-flat btn-sm">Demite Kontratu</a>
+                              {% endif %}
+                            {% elif data1.status_kontratu == '2' %}
+                              <b>Rejigna-an</b>
+                            {% elif data1.status_kontratu == '3' %}
+                              <b>Kontratu Remata</b>
+                            {% elif data1.status_kontratu == '4' %}
+                              <b>Falta Orsamentu</b>
+                            {% elif data1.status_kontratu == '5' %}
+                              <b>Demisaun</b>
+                            {% endif %}
+                            </div>
+                        </div>
+                      </div>
+                      <!-- END Durasaun Kontratu  -->
+                      <div>
+                        <i class="fas fa-book bg-info"></i>
+
+                        <div class="timeline-item">
+                          <span class="time"><i class="far fa-clock"></i> 2 Documents</span>
+
+                          <h3 class="timeline-header">Dokumentu Anexu</h3>
+
+                          <div class="timeline-body">
+                            {% if data.anexu.file1 %}
+                              <embed id="verPDF" src="{{data.anexu.url}}" width="125" height="150" type="application/pdf">
+                            {% endif %}
+                            {% if data1.file1 %}
+                              <embed id="verPDF" src="{{data1.file.url}}" width="125" height="150" type="application/pdf">
+                            {% endif %}
+                          </div>
+                        </div>
+                      </div>
+                      <!-- END timeline item -->
+                      <div>
+                        <i class="far fa-clock bg-info"></i>
+                
+                        <div class="timeline-item">
+                          <span class="time"><i class="far fa-clock"></i> Asina Kontratu ba dala {{konta_istoria_kontratu}}</span>
+                
+                          <h3 class="timeline-header">Istoria Kontratu</h3>
+                          <div class="timeline-body">
+                            <!-- Table row -->
+                            <div class="row">
+                              <div class="col-12 table-responsive">
+                                <table class="table table-striped">
+                                  <thead>
+                                  <tr>
+                                    <th>Diresaun</th>
+                                    <th>Departamentu</th>
+                                    <th>Pozisaun</th>
+                                    <th>Salariu</th>
+                                    <th>Durasaun</th>
+                                    <th>Tipu Kontratu</th>
+                                  </tr>
+                                  </thead>
+                                  <tbody>
+                                    {% if data2 %}
+                                      {% for dataset in data2 %}
+                                        <tr>
+                                          <td>{{forloop.counter}}{{dataset.divizaun}}</td>
+                                          <td>{{dataset.departamentu}}</td>
+                                          <td>{{dataset.funsaun}}</td>
+                                          <td>{{dataset.hierarkia.sigla}}/{{dataset.grau}}: ${{dataset.salariu}} USD</td>
+                                          <td>{{dataset.kontratu_inisiu}} - {{dataset.kontratu_remata}}</td>
+                                          <td>{{dataset.get_tipu_kontratu_display}}</td>
+                                        </tr>
+                                      {% endfor %}
+                                    {% else %}
+                                      <tr>
+                                        <td colspan="6" align="center">No Data.</td>
+                                      </tr>
+                                    {% endif %}
+                                  </tbody>
+                                </table>
+                              </div>
+                              <!-- /.col -->
+                            </div>
+                            <!-- /.row -->
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- /.tab-pane -->
+
+                  <!--Lisensa Funsionariu-->
+                  <div class="tab-pane" id="lisensa">
+                    {% if es == "Planu Lisensa" or es == "Lisensa Ativu" %}
+                      <div class="row">
+                        <div class="col-md-4 col-sm-6 col-12">
+                          <div class="info-box shadow-sm">
+                            <span class="info-box-icon bg-info"><i class="far fa-envelope"></i></span>
+              
+                            <div class="info-box-content">
+                              <span class="info-box-number">Tipu</span>
+                              <span class="info-box-number">{{data3.tipu}}</span>
+                            </div>
+                            <!-- /.info-box-content -->
+                          </div>
+                          <!-- /.info-box -->
+                        </div>
+                        <!-- /.col -->
+                        <div class="col-md-4 col-sm-6 col-12">
+                          <div class="info-box shadow-sm">
+                            <span class="info-box-icon bg-success"><i class="far fa-calendar-alt"></i></span>
+              
+                            <div class="info-box-content">
+                              {% if data3.loron_hahu != data3.loron_hakotu %}
+                                <span class="info-box-number">{{data3.loron_hahu}}</span>
+                              {% else %}
+                                {% if data3.half_hakotu == True %}
+                                  <span class="info-box-number">Dader</span>
+                                {% elif data3.half_hahu == True %}
+                                  <span class="info-box-number">Loraik</span>
+                                {% elif cuti == 1 %}
+                                  <span class="info-box-number">Loron Tomak</span>
+                                {% endif %}
+                              {% endif %}
+                              <span class="info-box-number">{{data3.loron_hakotu}}</span>
+                            </div>
+                            <!-- /.info-box-content -->
+                          </div>
+                          <!-- /.info-box -->
+                        </div>
+                        <!-- /.col -->
+                        <div class="col-md-4 col-sm-6 col-12">
+                          <div class="info-box shadow-sm">
+                            <span class="info-box-icon bg-warning"><i class="far fa-clock"></i></span>
+              
+                            <div class="info-box-content">
+                              {% if es == "Lisensa Ativu" %}
+                                <span class="info-box-number">Ongoing</span>
+                              {% elif es == "Planu Lisensa" %}
+                                <span class="info-box-number">Coming</span>
+                              {% endif %}
+                              <span class="info-box-number">Loron {{cuti}}</span>
+                            </div>
+                            <!-- /.info-box-content -->
+                          </div>
+                          <!-- /.info-box -->
+                        </div>
+                        <!-- /.col -->
+                      </div>
+                      <!-- /.row -->
+                    {% else %}
+                      {% if user.groups.all.0.name == 'admin' %}
+                        <div class="row">
+                          <div class="col-md-4 col-sm-6 col-12">
+                              <span class="info-box-number"><a href="{% url 'rejistuLisensaFunsionariu' data.hashed%}" class="btn btn-primary">Rejistu Lisensa <i class="fa fa-plus"></i></a></span>
+                          </div>
+                          <!-- /.col -->
+                        </div>
+                        <!-- /.row -->
+                      {% endif %}
+                    {% endif %}
+                      <div class="row">
+                        <div class="col-md-12">
+                          <div class="card">
+                            <div class="card-header">
+                              <h5 class="card-title">Balansu Lisensa</h5>
+                            </div>
+                            <!-- /.card-header -->
+                            <div class="card-footer">
+                              <div class="row">
+                                <div class="col-sm-3 col-6">
+                                  <div class="description-block border-right">
+                                    <h5 class="description-header">Annual</h5>
+                                    <span class="description-text">{{annual1}}</span>
+                                  </div>
+                                  <!-- /.description-block -->
+                                </div>
+                                <!-- /.col -->
+                                <div class="col-sm-3 col-6">
+                                  <div class="description-block border-right">
+                                    <h5 class="description-header">Moras</h5>
+                                    <span class="description-text">{{moras1}}</span>
+                                  </div>
+                                  <!-- /.description-block -->
+                                </div>
+                                <!-- /.col -->
+                                <div class="col-sm-3 col-6">
+                                  <div class="description-block border-right">
+                                    <h5 class="description-header">Paternidade</h5>
+                                    <span class="description-text">{{paternidade1}}</span>
+                                  </div>
+                                  <!-- /.description-block -->
+                                </div>
+                                <!-- /.col -->
+                                <div class="col-sm-3 col-6">
+                                  <div class="description-block border-right">
+                                    <h5 class="description-header">Maternidade</h5>
+                                    <span class="description-text">{{maternidade1}}</span>
+                                  </div>
+                                  <!-- /.description-block -->
+                                </div>
+                                <!-- /.col -->
+                              </div>
+                              <!-- /.row -->
+                              <div class="row">
+                                <div class="col-sm-3 col-6">
+                                  <div class="description-block border-right">
+                                    <h5 class="description-header">Medika</h5>
+                                    <span class="description-text">{{mediku1}}</span>
+                                  </div>
+                                  <!-- /.description-block -->
+                                </div>
+                                <!-- /.col -->
+                                <div class="col-sm-3 col-6">
+                                  <div class="description-block border-right">
+                                    <h5 class="description-header">Adat</h5>
+                                    <span class="description-text">{{adat1}}</span>
+                                  </div>
+                                  <!-- /.description-block -->
+                                </div>
+                                <!-- /.col -->
+                                <div class="col-sm-3 col-6">
+                                  <div class="description-block border-right">
+                                    <h5 class="description-header">Kazamentu</h5>
+                                    <span class="description-text">{{kazamentu1}}</span>
+                                  </div>
+                                  <!-- /.description-block -->
+                                </div>
+                                <!-- /.col -->
+                                <div class="col-sm-3 col-6">
+                                  <div class="description-block border-right">
+                                    <h5 class="description-header">Lutu</h5>
+                                    <span class="description-text">{{lutu1}}</span>
+                                  </div>
+                                  <!-- /.description-block -->
+                                </div>
+                                <!-- /.col -->
+                              </div>
+                              <!-- /.row -->
+                            </div>
+                            <!-- /.card-footer -->
+                          </div>
+                          <!-- /.card -->
+                        </div>
+                        <!-- /.col -->
+                      </div>
+                      <!-- /.row -->
+                      
+                      <!-- The timeline -->
+                      <div class="timeline timeline-inverse">
+                      <!-- timeline time label -->
+                      <div class="time-label">
+                        <span class="bg-info">
+                          Total Lisensa
+                        </span>
+                      </div>
+                      <!-- /.timeline-label -->
+                      <div>
+                        <div class="timeline-item">
+                          <div class="timeline-body">
+                            <!-- Table row -->
+                            <div class="row">
+                              <div class="col-12 table-responsive">
+                                <table class="table table-striped">
+                                  <thead>
+                                  <tr>
+                                    <th>Nu</th>
+                                    <th>Hahu</th>
+                                    <th>Hakotu</th>
+                                    <th>Tipu</th>
+                                    <th>Durasaun</th>
+                                    <th>Diresaun</th>
+                                  </tr>
+                                  </thead>
+                                  <tbody>
+                                    {% if data4 %}
+                                      {% for dataset in data4 %}
+                                        <tr>
+                                          <td>{{forloop.counter}}</td>
+                                          <td>{{dataset.loron_hahu}}</td>
+                                          <td>{{dataset.loron_hakotu}}</td>
+                                          <td>{{dataset.tipu}}</td>
+                                          <td>Loron {{dataset.total}}</td>
+                                          <td>{{dataset.diresaun}}</td>
+                                        </tr>
+                                      {% endfor %}
+                                      <tr>
+                                        <th colspan="4" align="text-center">Total</th>
+                                        <th colspan="2">Loron {{total_lisensa_foti_ona}}</th>
+                                      </tr>
+                                    {% else %}
+                                      <tr>
+                                        <td colspan="6" align="center">No Data.</td>
+                                      </tr>
+                                    {% endif %}
+                                  </tbody>
+                                </table>
+                              </div>
+                              <!-- /.col -->
+                            </div>
+                            <!-- /.row -->
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- /.tab-pane -->
+
+                  <div class="tab-pane" id="formasaun">
+                    <form class="form-horizontal">
+                      <div class="form-group row">
+                        <label for="inputName" class="col-sm-2 col-form-label">Name</label>
+                        <div class="col-sm-10">
+                          <input type="email" class="form-control" id="inputName" placeholder="Name">
+                        </div>
+                      </div>
+                      <div class="form-group row">
+                        <label for="inputEmail" class="col-sm-2 col-form-label">Email</label>
+                        <div class="col-sm-10">
+                          <input type="email" class="form-control" id="inputEmail" placeholder="Email">
+                        </div>
+                      </div>
+                      <div class="form-group row">
+                        <label for="inputName2" class="col-sm-2 col-form-label">Name</label>
+                        <div class="col-sm-10">
+                          <input type="text" class="form-control" id="inputName2" placeholder="Name">
+                        </div>
+                      </div>
+                      <div class="form-group row">
+                        <label for="inputExperience" class="col-sm-2 col-form-label">Experience</label>
+                        <div class="col-sm-10">
+                          <textarea class="form-control" id="inputExperience" placeholder="Experience"></textarea>
+                        </div>
+                      </div>
+                      <div class="form-group row">
+                        <label for="inputSkills" class="col-sm-2 col-form-label">Skills</label>
+                        <div class="col-sm-10">
+                          <input type="text" class="form-control" id="inputSkills" placeholder="Skills">
+                        </div>
+                      </div>
+                      <div class="form-group row">
+                        <div class="offset-sm-2 col-sm-10">
+                          <div class="checkbox">
+                            <label>
+                              <input type="checkbox"> I agree to the <a href="#">terms and conditions</a>
+                            </label>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="form-group row">
+                        <div class="offset-sm-2 col-sm-10">
+                          <button type="submit" class="btn btn-danger">Submit</button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                  <!-- /.tab-pane -->
+                </div>
+                <!-- /.tab-content -->
+              </div><!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+          </div>
+          <!-- /.col -->
+        </div>
+        <!-- /.row -->
+        {% endif %}
+
+        <!-- /.row -->
+      </div>
+      <!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+  </div>
+  <script src="{% static 'jquery.min.js' %}"></script>
+  <script type="text/javascript">
+    var $j = jQuery.noConflict();
+              $j("#id_munisipiu").change(function () {
+                var munisipiuId = $j(this).val();
+                $j.ajax({
+                  url: "{% url 'ajax_load_posts' %}",
+                  data: {
+                    'munisipiu': munisipiuId
+                  },
+                  success: function (data) {
+                    $j("#id_postu").html(data);
+                  }
+  
+                });
+              });
+              $j("#id_postu").change(function () {
+                var postId = $j(this).val();
+                $j.ajax({
+                  url: "{% url 'ajax_load_villages' %}",
+                  data: {
+                    'postu': postId
+                  },
+                  success: function (data) {
+                    $j("#id_suku").html(data);
+                  }
+                });
+              });
+              $j("#id_divizaun").change(function () {
+                var divizaunId = $j(this).val();
+                $j.ajax({
+                  url: "{% url 'ajax_load_departamentu' %}",
+                  data: {
+                    'divizaun': divizaunId
+                  },
+                  success: function (data) {
+                    $j("#id_departamentu").html(data);
+                  }
+                });
+              });
+              $j("#id_pozisaun").change(function () {
+                var pozisaunId = $j(this).val();
+                $j.ajax({
+                  url: "{% url 'ajax_load_funsaun' %}",
+                  data: {
+                    'pozisaun': pozisaunId
+                  },
+                  success: function (data) {
+                    $j("#id_funsaun").html(data);
+                  }
+                });
+              });
+              
+              $j("#id_hierarkia").change(function () {
+                var hierarkiaId = $j(this).val();
+                $j.ajax({
+                  url: "{% url 'ajax_load_grau' %}",
+                  data: {
+                    'hierarkia': hierarkiaId
+                  },
+                  success: function (data) {
+                    $j("#id_grau").html(data);
+                  }
+                });
+              });
+              $j("#id_grau").change(function () {
+                var grauId = $j(this).val();
+                $j.ajax({
+                  url: "{% url 'ajax_load_nivel' %}",
+                  data: {
+                    'grau': grauId
+                  },
+                  success: function (data) {
+                    $j("#id_nivel").html(data);
+                  }
+                });
+              });
+              $j("#id_nivel").change(function () {
+                var nivelId = $j(this).val();
+                $j.ajax({
+                  url: "{% url 'ajax_load_salariu' %}",
+                  data: {
+                    'nivel': nivelId
+                  },
+                  success: function (data) {
+                    $j("#id_salariu").html(data);
+                  }
+                });
+              });
+
+            //load Imagen
+            function myFunction() {
+              var image = document.getElementById("output");
+              image.src = URL.createObjectURL(event.target.files[0]);
+            }
+  </script>
+  
+  {% endblock konteudu %}

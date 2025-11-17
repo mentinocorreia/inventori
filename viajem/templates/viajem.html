@@ -1,0 +1,431 @@
+{% extends 'base/home.html' %}
+
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block menuativufn %}active{% endblock menuativufn %}
+
+{% block konteudu %}
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1>{{title}}</h1>
+          </div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="/">Home</a></li>
+              <li class="breadcrumb-item active">{{title}}</li>
+            </ol>
+          </div>
+        </div>
+      </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        {% if messages %}
+          {% for message in messages %}
+            <div class="callout callout-info">
+              <h5><i class="fas fa-info"></i> Informasaun</h5>
+              {{message}}
+            </div>
+          {% endfor %}
+        {% endif %}
+        
+        {% if page == "list" %}
+        <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <!--
+              <div class="card-header">
+                <h3 class="card-title">Dadus</h3>
+              </div>
+              -->
+              <div class="card-header">
+                <a href="{% url 'addViajem' %}" class="btn btn-info">Rejistu <i class="fa fa-plus"></i></a>
+              </div>
+              <!-- /.card-header -->
+              <div class="card-body">
+                <table id="example1" class="table table-bordered table-striped">
+                  <thead>
+                  <tr>
+                    <th>Nu</th>
+                    <th>Atividade</th>
+                    <th>Loron Hahu</th>
+                    <th>Loron Remata</th>
+                    <th>Responsavel</th>
+                    <th>Asaun</th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                    {% if page_obj %}
+                      {% for dataset in page_obj %}
+                        <tr>
+                          <td>{{forloop.counter}}</td>
+                          <td>{{dataset.viajem}}</td>
+                          <td>{{dataset.loron_hahu}}</td>
+                          <td>{{dataset.loron_remata}}</td>
+                          <td>{{dataset.responsavel}}</td>
+                          <td>
+                            <a href="{% url 'detailViajem' dataset.hashed %}"><i class="fa fa-eye"></i> </a>
+                            <a href="{% url 'hadiaViajem' dataset.hashed %}"><i class="fa fa-edit"></i> </a>
+                            <a type="button" data-toggle="modal" data-target="#delete-{{dataset.hashed}}"><i class="fa fa-trash"></i> </a>
+                          </td>
+                          <div class="modal fade" id="delete-{{dataset.hashed}}"><!-- modal -->
+                            <div class="modal-dialog">
+                              <div class="modal-content">
+                                <!-- Modal Header -->
+                                <div class="modal-header">
+                                  <h4 class="modal-title">Hamos Atividade</h4>
+                                  <button type="button" class="close" data-dismiss="modal">X</button>
+                                </div>
+                                <!-- Modal body -->
+                                <div class="modal-body">
+                                  Ita Boot hakarak hamoos Atividade <b>"{{dataset.atividade}}"</b> mak responsabiliza hosi <i>{{dataset.responsavel}}</i>?
+                                </div>
+                                <!-- Modal footer -->
+                                <div class="modal-footer">
+                                  <button type="button" class="btn btn-danger" data-dismiss="modal">No</button>
+                                  <a href="{% url 'deleteViajem' dataset.hashed %}" class="btn btn-info">Yes</a>
+                                </div>
+                              </div>
+                            </div>
+                        </div><!-- endmodal -->
+                        </tr>
+                      {% endfor %}
+                    {% else %}
+                      <tr>
+                        <td colspan="8" align="center">Dadus laiha. <a href="{% url 'addViajem' %}">Rejistu Viajem</a></td>
+                      </tr>
+                    {% endif %}
+                  </tbody>
+                </table>
+              </div>
+              <!-- /.card-body -->
+              <div class="d-flex flex-row justify-content-end">
+                <span class="mr-2">
+                  {% if page_obj.has_previous %}
+                    <a href="?page=1">&laquo; first</a>
+                    <a href="?page={{ page_obj.previous_page_number }}">&lsaquo; previous</a>
+                  {% endif %}
+                
+                <span class="current-page">
+                  Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
+                </span>
+                
+                 {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}">next &rsaquo;</a>
+                    <a href="?page={{ page_obj.paginator.num_pages }}">last &raquo;</a>
+                  {% endif %}
+                </span>
+              </div>
+            </div>
+            <!-- /.card -->
+          </div>
+          <!-- /.col -->
+        </div>
+        
+        {% elif page == "pesoa list" %}
+        <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <!--
+              <div class="card-header">
+                <h3 class="card-title">Dadus</h3>
+              </div>
+              -->
+              <!-- /.card-header -->
+              <div class="card-body">
+                <table id="example1" class="table table-bordered table-striped">
+                  <thead>
+                  <tr>
+                    <th>Nu</th>
+                    <th>Naran</th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                    {% if page_obj %}
+                      {% for dataset in page_obj %}
+                        <tr>
+                          <td>{{forloop.counter}}</td>
+                          <td>{{dataset.pessoal_viajem}}</td>
+                        </tr>
+                      {% endfor %}
+                    {% else %}
+                      <tr>
+                        <td colspan="8" align="center">Dadus laiha.</td>
+                      </tr>
+                    {% endif %}
+                  </tbody>
+                </table>
+              </div>
+              <!-- /.card-body -->
+              <div class="d-flex flex-row justify-content-end">
+                <span class="mr-2">
+                  {% if page_obj.has_previous %}
+                    <a href="?page=1">&laquo; first</a>
+                    <a href="?page={{ page_obj.previous_page_number }}">&lsaquo; previous</a>
+                  {% endif %}
+                
+                <span class="current-page">
+                  Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
+                </span>
+                
+                 {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}">next &rsaquo;</a>
+                    <a href="?page={{ page_obj.paginator.num_pages }}">last &raquo;</a>
+                  {% endif %}
+                </span>
+              </div>
+            </div>
+            <!-- /.card -->
+          </div>
+          <!-- /.col -->
+        </div>
+
+        {% elif page == "form" %}
+
+        <div class="row">
+          <!-- left column -->
+          <div class="col-md-12">
+            <!-- general form elements -->
+            <div class="card card-primary">
+              <div class="card-header">
+                {% if kon == "est" %}
+                  <h3 class="card-title">{{naran}} {{apelidu}} ({{nu_id}}/ {{nu_fun}})</h3>
+                {% else %}
+                  <h3 class="card-title">Formulariu</h3>
+                {% endif %}
+              </div>
+              <!-- /.card-header -->
+              <!-- form start -->
+              <!-- <form method="POST" enctype="multipart/form-data"> -->
+                <div class="card-body">
+                  {% csrf_token %}
+                    <form method="POST" id="locationForm" data-posts-url="{% url 'ajax_load_posts' %}" data-villages-url="{% url 'ajax_load_villages' %}" data-grau-url="{% url 'ajax_load_funsaun' %}" data-nivel-url="{% url 'ajax_load_nivel' %}" data-grau-url="{% url 'ajax_load_grau' %}" data-salariu-url="{% url 'ajax_load_salariu' %}" enctype="multipart/form-data">{% crispy form %}</form>
+                </div>
+            <!-- /.card -->
+        </div>
+        <!-- /.row -->
+
+        {% elif page == "detail" %}
+
+        <div class="row">
+            <div class="col-12">
+              <!-- Main content -->
+              <div class="invoice p-3 mb-3">
+                <!-- title row -->
+                <div class="row">
+                  <div class="col-12">
+                    <h4>
+                      <i class="fas fa-globe"></i> Detallu
+                      <!-- <small class="float-right">Date: 2/10/2014</small> -->
+                    </h4>
+                  </div>
+                  <!-- /.col -->
+                </div>
+                <!-- info row -->
+                <div class="row invoice-info">
+                  <div class="col-sm-2 invoice-col">
+                    <address>
+                        <strong>Atividade</strong><br>
+                        <strong>Loron Hahu</strong><br>
+                        <strong>Loron Remata</strong><br>
+                        <strong>Durasaun</strong><br>
+                        <strong>Responsavel</strong>
+                    </address>
+                  </div>
+                  <!-- /.col -->
+                  <div class="col-sm-4 invoice-col">
+                    <address>
+                      <strong>:</strong> {{viajem.viajem}}<br>
+                      <strong>:</strong> {{viajem.loron_hahu}}<br>
+                      <strong>:</strong> {{viajem.loron_remata}}<br>
+                      <strong>:</strong> Loron {{viajem.total}}<br>
+                      <strong>:</strong> {{viajem.responsavel}}<br>
+                    </address>
+                  </div>
+                  <!-- /.col -->
+                  <div class="col-sm-2 invoice-col">
+                    <address>
+                      <strong>Marka Veikulu</strong><br>
+                      <strong>Xapa Matrikula</strong><br>
+                      <strong>Kombustivel</strong><br>
+                      <strong>Observasaun</strong>
+                    </address>
+                  </div>
+                  <!-- /.col -->
+                  <div class="col-sm-4 invoice-col">
+                    <address>
+                      <strong>:</strong> {{viajem.marka}}<br>
+                      <strong>:</strong> {{viajem.xapa}}<br>
+                      <strong>:</strong> {{viajem.kombustivel}}<br>
+                      <strong>:</strong> {{viajem.obs}}<br>
+                    </address>
+                  </div>
+                  <!-- /.col -->
+                </div>
+                <!-- /.row -->
+                <div class="row">
+
+                    <!-- accepted payments column -->
+                    <div class="col-6">
+                      <a href="{% url 'addRute' viajem.hashed %}" class="btn btn-default"><i class="fas fa-plus"></i> Rute</a> | 
+                      <a href="{% url 'addPesoalViajem' viajem.hashed %}" class="btn btn-default"><i class="fas fa-plus"></i> Pesoal Viajem</a> | 
+                      <a href="{% url 'hadiaViajem' viajem.hashed %}" class="btn btn-default"><i class="fas fa-edit"></i> Viajem</a>
+                      <!--
+                      <p class="text-muted well well-sm shadow-none" style="margin-top: 10px;">
+                        Etsy doostang zoodles disqus groupon greplin oooj voxy zoodles, weebly ning heekya handango imeem
+                        plugg
+                        dopplr jibjab, movity jajah plickers sifteo edmodo ifttt zimbra.
+                      </p>
+                      -->
+                    </div>
+                    <!-- /.col -->
+                </div>
+              </div>
+              <!-- /.invoice -->
+            </div><!-- /.col -->
+          </div><!-- /.row -->
+
+              <div class="row">
+                  <div class="col-12">
+                    <!-- Main content -->
+                    <div class="invoice p-3 mb-3">
+                      <div class="row">
+                        <!-- accepted payments column -->
+                        <div class="col-8">
+                          <div class="col-12 table-responsive">
+                            <table class="table table-striped">
+                              <thead>
+                              <tr>
+                                <th>Nu</th>
+                                <th>Loron Viajem</th>
+                                <th>Fatin Orijem</th>
+                                <th>Fatin Destinasaun</th>
+                                <th>Objetivu</th>
+                                <th>Asaun</th>
+                              </tr>
+                              </thead>
+                              <tbody>
+                                {% if viajem.ruteviajem_set.all %}
+                                  {% for datarute in viajem.ruteviajem_set.all %}
+                                    <tr>
+                                      <td>{{forloop.counter}}</td>
+                                      <td>{{datarute.loron_viajem}}</td>
+                                      <td>{{datarute.fatin_orijem}}</td>
+                                      <td>{{datarute.fatin_destinasaun}}</td>
+                                      <td>{{datarute.objetivu}}</td>
+                                      <td>
+                                        {% if forloop.parentloop.first %}
+                                          <a href="{% url 'imprimi' viajem.hashed datarute.hashed %}" rel="noopener" target="_blank"><i class="fas fa-print"></i> </a>
+                                        {% endif %}
+                                          <a href="{% url 'hadiaRute' viajem.hashed datarute.hashed %}"><i class="fa fa-edit"></i> </a>
+                                        <a type="button" data-toggle="modal" data-target="#delete-{{datarute.hashed}}"><i class="fa fa-trash"></i> </a>
+                                      </td>
+                                      <div class="modal fade" id="delete-{{datarute.hashed}}"><!-- modal -->
+                                        <div class="modal-dialog">
+                                          <div class="modal-content">
+                                            <!-- Modal Header -->
+                                            <div class="modal-header">
+                                              <h4 class="modal-title">Hamos Viajem</h4>
+                                              <button type="button" class="close" data-dismiss="modal">X</button>
+                                            </div>
+                                            <!-- Modal body -->
+                                            <div class="modal-body">
+                                              Ita Boot hakarak hamoos Viajem <b>"{{datarute.objetivu}}"</b>?
+                                            </div>
+                                            <!-- Modal footer -->
+                                            <div class="modal-footer">
+                                              <button type="button" class="btn btn-danger" data-dismiss="modal">No</button>
+                                              <a href="{% url 'hamosRute' viajem.hashed datarute.hashed %}" class="btn btn-info">Yes</a>
+                                            </div>
+                                          </div>
+                                        </div>
+                                    </div><!-- endmodal -->
+                                    </tr>
+                                  {% endfor %}
+                                {% else %}
+                                <tr>
+                                  <td colspan="6" align="center">Laiha dadus</td>
+                                </tr>
+                                {% endif %}
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                        <!-- /.col -->
+                        <div class="col-4">
+                          <div class="col-12 table-responsive">
+                            <table class="table table-striped">
+                              <thead>
+                              <tr>
+                                <th>Nu</th>
+                                <th>Pesoal</th>
+                                <th>Asaun</th>
+                              </tr>
+                              </thead>
+                              <tbody>
+                                {% if viajem.pessoalviajem_set.all %}
+                                  {% for datapessoal in viajem.pessoalviajem_set.all %}
+                                    <tr>
+                                      <td>{{forloop.counter}}</td>
+                                      <td>{{datapessoal.pessoal_viajem}}</td>
+                                      <td>
+                                        <a href="{% url 'imprimi' viajem.hashed datapessoal.hashed %}" rel="noopener" target="_blank"><i class="fas fa-print"></i> </a>
+                                        <a href="{% url 'hadiaPesoalViajem' viajem.hashed datapessoal.hashed %}"><i class="fa fa-edit"></i> </a>
+                                        <a type="button" data-toggle="modal" data-target="#delete-pessoal-{{datapessoal.hashed}}"><i class="fa fa-trash"></i> </a>
+                                      </td>
+                                      <div class="modal fade" id="delete-pessoal-{{datapessoal.hashed}}"><!-- modal -->
+                                        <div class="modal-dialog">
+                                          <div class="modal-content">
+                                            <!-- Modal Header -->
+                                            <div class="modal-header">
+                                              <h4 class="modal-title">Hamos Pesoal Viajem</h4>
+                                              <button type="button" class="close" data-dismiss="modal">X</button>
+                                            </div>
+                                            <!-- Modal body -->
+                                            <div class="modal-body">
+                                              Ita Boot hakarak hamoos Pesoal <b>"{{datapessoal.pessoal_viajem}}"</b>?
+                                            </div>
+                                            <!-- Modal footer -->
+                                            <div class="modal-footer">
+                                              <button type="button" class="btn btn-danger" data-dismiss="modal">No</button>
+                                              <a href="{% url 'hamosPesoalViajem' viajem.hashed datapessoal.hashed %}" class="btn btn-info">Yes</a>
+                                            </div>
+                                          </div>
+                                        </div>
+                                    </div><!-- endmodal -->
+                                    </tr>
+                                  {% endfor %}
+                                {% else %}
+                                <tr>
+                                  <td colspan="3" align="center">Laiha dadus</td>
+                                </tr>
+                                {% endif %}
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                        <!-- /.col -->
+                      </div>
+                      <!-- /.row -->
+                    </div>
+                    <!-- /.invoice -->
+                </div><!-- /.col -->
+              </div><!-- /.row -->
+
+        {% endif %}
+
+        <!-- /.row -->
+      </div>
+      <!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+  </div>
+  <script src="{% static 'jquery.min.js' %}"></script>
+  {% endblock konteudu %}

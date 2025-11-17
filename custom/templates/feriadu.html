@@ -1,0 +1,131 @@
+{% extends 'custom_base/custom_home.html' %}
+
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block titulukonteudu %} Feriadu {% endblock titulukonteudu %}
+{% block titulukonteudu1 %} Feriadu {% endblock titulukonteudu1 %}
+
+{% block menuopenmd %}menu-open{% endblock menuopenmd %}
+{% block menuativumd %}active{% endblock menuativumd %}
+{% block menuativufr %}active{% endblock menuativufr%}
+
+{% block customtitulu %}
+<section class="content">
+    <div class="container-fluid">
+      {% if messages %}
+        {% for message in messages %}
+          <div class="callout callout-info">
+            <h5><i class="fas fa-info"></i> Susesu</h5>
+            {{message}}
+          </div>
+        {% endfor %}
+      {% endif %}
+      
+    {% if page == "list" %}
+      <div class="row">
+        <div class="col-12">
+          <div class="card">
+            <div class="card-header">
+              {% if user.groups.all.0.name == 'admin' %}
+                <a href="{% url 'addFeriadu' %}" class="btn btn-primary">Aumenta</a>
+              {% endif %}
+            </div>
+            <!-- /.card-header -->
+            <div class="card-body">
+              <table id="example1" class="table table-bordered table-striped">
+                <thead>
+                <tr>
+                  <th>Nu</th>
+                  <th>Feriadu</th>
+                  <th>Loron Feriadu</th>
+                  <th>Tipu Feriadu</th>
+                  <th>Asaun</th>
+                </tr>
+                </thead>
+                <tbody>
+                  {% if data %}
+                    {% for dataset in data %}
+                      <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{dataset.feriadu}}</td>
+                        <td>{{dataset.loron}}</td>
+                        <td>{{dataset.tipu}}</td>
+                        <td>
+                          {% if user.groups.all.0.name == 'admin' %}
+                            <a href="{% url 'hadiaFeriadu' dataset.hashed %}" class="btn btn-warning btn-sm"><i class="fa fa-pen"></i></a>
+                            <button type="button" class="btn btn-sm btn-danger" data-toggle="modal" data-target="#delete-{{ dataset.hashed }}" style="text-decoration: none"><i class="fa fa-trash"></i></button>
+                          {% else %}
+                            -
+                          {% endif %}
+                          </td>
+                        <div class="modal fade" id="delete-{{ dataset.hashed}}"><!-- modal -->
+                          <div class="modal-dialog">
+                            <div class="modal-content">
+                              <!-- Modal Header -->
+                              <div class="modal-header">
+                                <h4 class="modal-title">Hamos Feriadu</h4>
+                                <button type="button" class="close" data-dismiss="modal">X</button>
+                              </div>
+                              <!-- Modal body -->
+                              <div class="modal-body">
+                                Ita Boot hakarak hamoos Feriadu {{dataset.Feriadu}}?
+                              </div>
+                              <!-- Modal footer -->
+                              <div class="modal-footer">
+                                <button type="button" class="btn btn-danger" data-dismiss="modal">No</button>
+                                <a href="{% url 'deleteFeriadu' dataset.hashed %}" class="btn btn-info">Yes</a>
+                              </div>
+                            </div>
+                          </div>
+                      </div><!-- endmodal -->
+                      </tr>
+                    {% endfor %}
+                  {% else %}
+                    <tr>
+                      <td colspan="5" align="center">Dadus laiha. <a href="{% url 'addFeriadu' %}">Aumenta Dadus</a></td>
+                    </tr>
+                  {% endif %}
+                </tbody>
+              </table>
+            </div>
+            <!-- /.card-body -->
+          </div>
+          <!-- /.card -->
+        </div>
+        <!-- /.col -->
+      </div>
+      <!-- /.row -->
+      {% endif %}
+
+      {% if page == "form" %}
+
+      <div class="row">
+        <!-- left column -->
+        <div class="col-md-6">
+          <!-- general form elements -->
+          <div class="card card-primary">
+            <div class="card-header">
+              <h3 class="card-title">Formulariu</h3>
+            </div>
+            <!-- /.card-header -->
+            <!-- form start -->
+            <!-- <form method="POST" enctype="multipart/form-data"> -->
+              <div class="card-body">
+                <!-- <div class="form-group"> -->
+                    {% csrf_token %}
+ 
+                    <!-- Using the formset -->
+                    {% crispy form %}
+                <!-- </div> -->
+              <!-- /.card-body -->
+            <!-- </form> -->
+          </div>
+          <!-- /.card -->
+      </div>
+      <!-- /.row -->
+      {% endif %}
+    </div>
+    <!-- /.container-fluid -->
+  </section>
+  {% endblock customtitulu %}

@@ -1,0 +1,336 @@
+{% extends 'base/home.html' %}
+
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block menuativuus %}active{% endblock menuativuus %}
+
+{% block konteudu %}
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1>{{title}}</h1>
+          </div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="/">Home</a></li>
+              <li class="breadcrumb-item active">{{title}}</li>
+            </ol>
+          </div>
+        </div>
+      </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        {% if messages %}
+          {% for message in messages %}
+            <div class="callout callout-info">
+              <h5><i class="fas fa-info"></i> Susesu</h5>
+              {{message}}
+            </div>
+          {% endfor %}
+        {% endif %}
+        
+        {% if page == "userlist" %}
+        <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Dadus</h3>
+              </div>
+              <div class="card-header">
+                {% if user.groups.all.0.name == 'chega_admin_irms' or user.groups.all.0.name == 'chega_admin_hrmis' or user.groups.all.0.name == 'chega_admin_pmis' %}
+                  <a href="{% url 'addUser' %}" class="btn btn-primary">Aumenta</a>
+                {% endif %}
+              </div>
+              <!-- /.card-header -->
+              <div class="card-body">
+                <table id="example1" class="table table-bordered table-striped">
+                  <thead>
+                  <tr>
+                    <th>Nu</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    {% if user.groups.all.0.name == 'chega_admin_irms' or user.groups.all.0.name == 'chega_admin_hrmis' or user.groups.all.0.name == 'chega_admin_pmis' %}
+                      <th>User Status</th>
+                    {% endif %}
+                    <th>User Group</th>
+                    <th>Login Status</th>
+                    <th>Date Created</th>
+                    <th>Password</th>
+                    {% if user.groups.all.0.name == 'chega_admin_irms' or user.groups.all.0.name == 'chega_admin_hrmis' or user.groups.all.0.name == 'chega_admin_pmis' %}
+                      <th>Asaun</th>
+                    {% endif %}
+                  </tr>
+                  </thead>
+                  <tbody>
+                    {% if userlist %}
+                      {% for data in userlist %}
+                      <tr>
+                        <th scope="row">{{ forloop.counter }}</th>
+                        <td>{{ data.username }}</td>
+                        <td>{{ data.email }}</td>
+                        {% if user.groups.all.0.name == 'chega_admin_irms' or user.groups.all.0.name == 'chega_admin_hrmis' or user.groups.all.0.name == 'chega_admin_pmis' %}
+                          <td>
+                            {% if data.is_active %}
+                            <span class="badge badge-secondary">Ativu</span>
+                            <a title="Desativa Utilizador" href="{% url 'desativuUser' data.id %}">
+                              <span class="ml-2 badge bg-danger text-white"> x </span>
+                            </a>
+                            {% else %}
+                            <span class="badge badge-warning">La Ativu</span>
+                            <a title="Ativa Utilizador" href="{% url 'ativuUser' data.id %}">
+                              <span class="ml-2 badge bg-primary text-white">&#10003;</span>
+                            </a>
+                            {% endif %}
+                          </td>
+                        {% endif %}
+                        <td>{% for group in data.groups.all %}{{ group }}{% endfor %}</td>
+                        <td>{% if data.user.loginStatus == "Login" %}<span class="badge badge-info">{{ data.user.loginStatus }}</span>{% elif data.user.loginStatus == "Logout" %}<span class="badge badge-dark">{{ data.user.loginStatus }}</span>{%endif%}</td>
+                        <td>{{ data.date_joined }}</td>
+                        <td><a href="{% url 'resetUserPassword' data.id %}"><span class="badge badge-secondary">Reset</span></a></td>
+                        {% if user.groups.all.0.name == 'chega_admin_irms' or user.groups.all.0.name == 'chega_admin_hrmis' or user.groups.all.0.name == 'chega_admin_pmis' %}
+                          <td> <button type="button" class="btn btn-sm btn-danger" data-toggle="modal" data-target="#delete-{{ data.id }}" style="text-decoration: none"><i class="fa fa-trash"></i></button></td>
+                          <div class="modal fade" id="delete-{{ data.id}}"><!-- modal -->
+                            <div class="modal-dialog">
+                              <div class="modal-content">
+                                <!-- Modal Header -->
+                                <div class="modal-header">
+                                  <h4 class="modal-title">Delete User</h4>
+                                  <button type="button" class="close" data-dismiss="modal">X</button>
+                                </div>
+                                <!-- Modal body -->
+                                <div class="modal-body">
+                                  Ita Boot hakarak hamoos Utilizador ho username {{ data.username | upper }}?
+                                </div>
+                                <!-- Modal footer -->
+                                <div class="modal-footer">
+                                  <button type="button" class="btn btn-danger" data-dismiss="modal">No</button>
+                                  <a href="{% url 'deleteUser' data.id %}" class="btn btn-info">Yes</a>
+                                </div>
+                              </div>
+                            </div>
+                        </div><!-- endmodal -->
+                      {% endif %}
+                      </tr>
+                      {% endfor %}
+                    {% else %}
+                      <tr>
+                        <td colspan="9" align="center">Dadus laiha. <a href="{% url 'addUser' %}">Aumenta user</a></td>
+                      </tr>
+                    {% endif %}
+                  </tbody>
+                </table>
+              </div>
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+          </div>
+          <!-- /.col -->
+        </div>
+        {% endif %}
+
+        {% if page == "form" %}
+
+        <div class="row">
+          <!-- left column -->
+          <div class="col-md-12">
+            <!-- general form elements -->
+            <div class="card card-primary">
+              <div class="card-header">
+                <h3 class="card-title">Formulariu</h3>
+              </div>
+              <!-- /.card-header -->
+              <!-- form start -->
+              <!-- <form method="POST" enctype="multipart/form-data"> -->
+                <div class="card-body">
+                  <!-- <div class="form-group"> -->
+                    <form method = "post" enctype="multipart/form-data">
+                      {% csrf_token %}
+   
+                      <!-- Using the formset -->
+                      {% crispy form %}
+                    </form>
+                  <!-- </div> -->
+                <!-- /.card-body -->
+              <!-- </form> -->
+            </div>
+            <!-- /.card -->
+        </div>
+        <!-- /.row -->
+        {% endif %}
+
+        {% if page == "detail" %}
+        
+      <div class="row">
+        <div class="col-12">
+          <!-- Main content -->
+          <div class="invoice p-3 mb-3">
+            <!-- title row -->
+            <div class="row">
+              <div class="col-12">
+                <h4>
+                  <i class="fas fa-user"></i> Dadus Funsionariu
+                  <small class="float-right">{{data.naran}}</small>
+                </h4>
+              </div>
+              <!-- /.col -->
+            </div>
+            <!-- info row -->
+            <div class="row invoice-info">
+              <div class="col-sm-2 invoice-col">
+                <strong>Biodata</strong>
+                <address>
+                  {{data.nu_identifikasaun}} ({{data.nu_funsionariu}})<br>
+                  {{data.naran}} {{data.apelidu}}<br>
+                  {{data.sexu}}<br>
+                  {{data.estadu_sivil}}<br>
+                  {{data.fatin_moris}}, {{data.data_moris}}<br>
+                  <a href="/funsionariu/hadia-funsionariu_identidade/{{data.id}}" rel="noopener" class="btn btn-warning"><i class="fas fa-edit"></i></a>
+                </address>
+              </div>
+              <!-- /.col -->
+              <div class="col-sm-4 invoice-col">
+                <strong>Kontaktu</strong>
+                <address>
+                  {{data.hela_fatin}}<br>
+                  {{data.munisipiu}}<br>
+                  +670 {{data.kontaktu}}<br>
+                  {{data.email_pessoal}}<br>
+                  {{data.email_ofisial}}
+                </address>
+              </div>
+              <div class="col-sm-3 invoice-col">
+                <strong>Fatin Serbisu</strong>
+                <address>
+                  {{data1.divizaun}} ({{data1.divizaun.sigla}})<br>
+                  {{data1.departamentu}} ({{data1.departamentu.sigla}})<br>
+                  {{data1.pozisaun}}<br>
+                  ${{data1.salariu}} USD/ fulan<br>
+                  {{data1.kontratu_inisiu}} - {% if data1.kontratu_remata %} {{data1.kontratu_remata}} {% else %} Indeterminadu {% endif %}<br>
+                  <button type="button" class="btn btn-default dropdown-toggle dropdown-icon" data-toggle="dropdown">
+                    Observasaun
+                  </button>
+                  <div class="dropdown-menu">
+                    <a class="dropdown-item fa fa-file" href="/funsionariu/muda-serbisu_fatin/{{data.id}}/{{data1.id}}"> Estende Kontratu</a>
+                    <a class="dropdown-item fa fa-edit" href="/funsionariu/hadia-funsionariu_fserbisu/{{data1.id}}" rel="noopener"> Demisaun</a>
+                  </div>
+                </address>
+              </div>
+              <!-- /.col -->
+              <div class="col-sm-3 invoice-col">
+                    {% if data.imajen %}<img src="{{data.imajen.url}}" class="" width="25%" height="150px" align="right">{% endif %}
+              </div>
+              <!-- /.col -->
+            </div>
+            <!-- /.row -->
+  
+            <!-- this row will not appear when printing -->
+            <div class="row no-print">
+              <div class="col-12">
+                <button type="button" class="btn btn-success float-right"><i class="far fa-credit-card"></i> Submit
+                  Payment
+                </button>
+                <button type="button" class="btn btn-primary float-right" style="margin-right: 5px;">
+                  <i class="fas fa-download"></i> Generate PDF
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- /.invoice -->
+        </div><!-- /.col -->
+      </div><!-- /.row -->
+      
+        
+      <div class="row">
+        <div class="col-12">
+          <!-- Main content -->
+          <div class="invoice p-3 mb-3">
+            <!-- title row -->
+            <div class="row">
+              <div class="col-12">
+                <h4>
+                  <i class="fas fa-history"></i> Istoria Mudansa Serbisu
+                </h4>
+              </div>
+              <!-- /.col -->
+            </div>
+  
+            <!-- Table row -->
+            <div class="row">
+              <div class="col-12 table-responsive">
+                <table class="table table-striped">
+                  <thead>
+                  <tr>
+                    <th>Divizaun</th>
+                    <th>Departamentu</th>
+                    <th>Pozisaun</th>
+                    <th>Salariu</th>
+                    <th>Durasaun</th>
+                    <th>Tipu Kontratu</th>
+                  </tr>
+                  </thead>
+                  <tfoot>
+                  <tr>
+                    <th>Divizaun</th>
+                    <th>Departamentu</th>
+                    <th>Pozisaun</th>
+                    <th>Salariu</th>
+                    <th>Durasaun</th>
+                    <th>Tipu Kontratu</th>
+                  </tr>
+                  </tfoot>
+                  <tbody>
+                    {% if data2 %}
+                      {% for dataset in data2 %}
+                        <tr>
+                          <td>{{dataset.divizaun}}</td>
+                          <td>{{dataset.departamentu}}</td>
+                          <td>{{dataset.pozisaun}}</td>
+                          <td>${{dataset.salariu}} USD/ fulan</td>
+                          <td>{{dataset.kontratu_inisiu}} - {{dataset.kontratu_remata}}</td>
+                          <td>{{dataset.tipu_kontratu}}</td>
+                        </tr>
+                      {% endfor %}
+                    {% else %}
+                      <tr>
+                        <td colspan="6" align="center">No Data.</td>
+                      </tr>
+                    {% endif %}
+                  </tbody>
+                </table>
+              </div>
+              <!-- /.col -->
+            </div>
+            <!-- /.row -->
+  
+            <!-- this row will not appear when printing -->
+            <div class="row no-print">
+              <div class="col-12">
+                <a href="invoice-print.html" rel="noopener" target="_blank" class="btn btn-default"><i class="fas fa-print"></i> Print</a>
+                <button type="button" class="btn btn-success float-right"><i class="far fa-credit-card"></i> Submit
+                  Payment
+                </button>
+                <button type="button" class="btn btn-primary float-right" style="margin-right: 5px;">
+                  <i class="fas fa-download"></i> Generate PDF
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- /.invoice -->
+        </div><!-- /.col -->
+      </div><!-- /.row -->
+        {% endif %}
+
+        <!-- /.row -->
+      </div>
+      <!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+  </div>
+  {% endblock konteudu %}
